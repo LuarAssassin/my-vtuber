@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure Magus — Zero-SDK WebGL2 Live2D Studio</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Main Stage -->
+      <main class="stage-wrap" id="stageWrap">
+        <div class="stage-frame aspect-16-9" id="stageFrame">
+          <!-- Checkerboard indicator visible only in Transparent Mode (never captured in canvas) -->
+          <div class="alpha-checker" id="alphaChecker"></div>
+
+          <!-- Hidden source media for compositing -->
+          <video
+            id="bgVideo"
+            src="/studio/studio_bg_loop.webm"
+            loop
+            muted
+            playsinline
+            preload="auto"
+            style="display:none"
+          ></video>
+
+          <!-- WebGL2 Live2D Character Renderer (pure RGBA) -->
+          <canvas id="glCanvas" class="stage-canvas"></canvas>
+
+          <!-- Final Composite Output Canvas (BG + Character + Foreground 3D Desk) -->
+          <canvas id="compositeCanvas" class="stage-canvas"></canvas>
+
+          <!-- Subtle floating HUD badges -->
+          <div class="stage-hud" id="stageHud">
+            <span class="hud-pill" id="fpsBadge">60 FPS</span>
+            <span class="hud-pill hud-accent" id="outfitBadge">象牙白西式水手服</span>
+            <span class="hud-pill hud-rec hidden" id="recBadge">● REC 00:00</span>
+          </div>
+
+          <button class="toggle-ui-btn" id="toggleUiBtn" title="隐藏/显示控制面板 (快捷键 H)">
+            隐藏面板 [H]
+          </button>
+        </div>
+      </main>
+
+      <!-- Sleek Studio Inspector Panel -->
+      <aside class="inspector" id="inspector">
+        <header class="brand">
+          <div>
+            <h1>AZURE MAGUS STUDIO</h1>
+            <p class="subtitle">Zero-SDK WebGL2 · 56 Surgical Layers · Blender 3D Stage</p>
+          </div>
+          <span class="status-dot" id="statusDot" title="Engine Ready"></span>
+        </header>
+
+        <div class="status-bar" id="statusText">引擎已就绪 · 自主呼吸与物理模拟运行中</div>
+
+        <!-- 1. Outfit & Backdrop -->
+        <section class="panel-section">
+          <h2>服装与舞台场景</h2>
+          <div class="btn-grid cols-2">
+            <button class="chip active" data-outfit="ivory">象牙白水手服 (2B)</button>
+            <button class="chip" data-outfit="navy">深藏蓝冬款 (2A)</button>
+          </div>
+
+          <div class="field-row" style="margin-top: 10px;">
+            <label for="backdropSelect">演播室背景</label>
+            <select id="backdropSelect">
+              <option value="studio3d_loop" selected>3D 午夜书房（Blender 动态循环）</option>
+              <option value="studio3d_still">3D 午夜书房（Cycles 1080p 静态）</option>
+              <option value="transparent">纯透明通道（OBS / 剪辑直出 Alpha）</option>
+              <option value="dark">极简暗蓝演播室</option>
+              <option value="green">标准绿幕 (#00B140)</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="deskFgToggle" checked />
+              <span>启用 Blender 3D 前景书桌（台灯+浑天仪）</span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="ambientToggle" checked />
+              <span>3D 环境光色融合（月光冷调 + 台灯暖边）</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 2. Expressions (Hotkeys 1-8) -->
+        <section class="panel-section">
+          <h2>表情差分 <span class="hint">快捷键 1–8</span></h2>
+          <div class="btn-grid cols-2" id="exprGrid"></div>
+        </section>
+
+        <!-- 3. Driving: Tracking & Lip-Sync -->
+        <section class="panel-section">
+          <h2>面捕与配音口型驱动</h2>
+          <div class="btn-grid cols-2">
+            <button class="action-btn" id="camBtn">开启本地面捕</button>
+            <button class="action-btn" id="micBtn">开启麦克风口型</button>
+          </div>
+
+          <div class="toggle-row" style="margin-top: 8px;">
+            <label class="switch-label">
+              <input type="checkbox" id="privacyToggle" checked />
+              <span>隐私模式（仅显示特征点云，不显示摄像头画面）</span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <label class="switch-label">
+              <input type="checkbox" id="mouseFollowToggle" checked />
+              <span>鼠标视线与头部轻跟随（未开面捕时）</span>
+            </label>
+          </div>
+
+          <!-- Privacy / Camera Preview -->
+          <div class="cam-preview-wrap hidden" id="camPreviewWrap">
+            <canvas id="camPreviewCanvas" width="240" height="150"></canvas>
+            <span class="cam-tag" id="camTag">隐私点云模式</span>
+          </div>
+
+          <!-- Audio File Lip-Sync (Self-Media Killer Feature!) -->
+          <div class="audio-box">
+            <div class="audio-head">
+              <span>自媒体配音对口型 (.wav / .mp3)</span>
+              <span class="meter-track"><i id="audioMeter"></i></span>
+            </div>
+            <label class="file-btn">
+              <input type="file" id="audioFileInput" accept="audio/*" />
+              <span id="audioFileName">选择配音文件（自动 AIUEO 对口型）</span>
+            </label>
+            <div class="btn-grid cols-2" style="margin-top: 6px;">
+              <button class="chip" id="audioPlayBtn" disabled>播放对口型</button>
+              <button class="chip chip-accent" id="audioRecBtn" disabled>播放并自动录制</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Self-Media Framing & Export -->
+        <section class="panel-section">
+          <h2>自媒体画幅与高清导出</h2>
+          <div class="btn-grid cols-3">
+            <button class="chip active" data-aspect="16:9">16:9 横屏</button>
+            <button class="chip" data-aspect="9:16">9:16 竖屏</button>
+            <button class="chip" data-aspect="1:1">1:1 方形</button>
+          </div>
+
+          <div class="slider-group" style="margin-top: 8px;">
+            <label>景别缩放 <span id="zoomVal">1.00x</span></label>
+            <input type="range" id="zoomSlider" min="0.7" max="2.1" step="0.02" value="1.0" />
+          </div>
+          <div class="slider-group">
+            <label>水平机位 <span id="panXVal">0.00</span></label>
+            <input type="range" id="panXSlider" min="-0.65" max="0.65" step="0.01" value="0.0" />
+          </div>
+          <div class="slider-group">
+            <label>垂直机位 <span id="panYVal">0.08</span></label>
+            <input type="range" id="panYSlider" min="-0.35" max="0.55" step="0.01" value="0.08" />
+          </div>
+
+          <div class="btn-grid cols-2" style="margin-top: 10px;">
+            <button class="action-btn action-primary" id="recBtn">开始录制 60 FPS</button>
+            <button class="action-btn" id="snapBtn">导出当前帧 PNG</button>
+          </div>
+          <p class="tip-line">
+            OBS 无边框透明源链接：<code>?obs=1&amp;bg=transparent</code>
+          </p>
+        </section>
+
+        <!-- 5. Manual Pose & Rig Debugger -->
+        <section class="panel-section">
+          <h2>手动姿势调试 <button class="link-btn" id="resetPoseBtn">重置</button></h2>
+          <div class="slider-group">
+            <label>转头 Yaw <span id="yawVal">0.00</span></label>
+            <input type="range" id="yawSlider" min="-1" max="1" step="0.01" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>抬头/低头 Pitch <span id="pitchVal">0.00</span></label>
+            <input type="range" id="pitchSlider" min="-1" max="1" step="0.01" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>歪头 Roll <span id="rollVal">0.00</span></label>
+            <input type="range" id="rollSlider" min="-1" max="1" step="0.01" value="0" />
+          </div>
+          <div class="slider-group">
+            <label>张嘴幅度 <span id="mouthVal">0.00</span></label>
+            <input type="range" id="mouthSlider" min="0" max="1" step="0.01" value="0" />
+          </div>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

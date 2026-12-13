@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+studio/node_modules/
+studio/dist/
+
+# Blender temporary frame sequence (encoded into studio/public/studio/studio_bg_loop.webm)
+blender/_loop_frames/
+*.blend1
+
+# Debug QA coordinate grids
+assets/qa/debug_*.png
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS / Editor / Secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
