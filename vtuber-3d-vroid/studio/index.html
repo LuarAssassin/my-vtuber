@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="icon" href="data:,">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Magus · VRoid Studio</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stageWrap">
+      <img id="bgImage" src="/studio/studio_bg.png" alt="" />
+      <video id="bgVideo" src="/studio/studio_bg_loop.webm" loop muted playsinline></video>
+      <canvas id="glCanvas"></canvas>
+      <div id="hudBadge">
+        <span id="statusDot"></span>
+        <span id="statusText">Loading 3D Avatar...</span>
+        <span id="fpsText">-- FPS</span>
+      </div>
+      <div id="camPreviewWrap" class="hidden">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <canvas id="privacyCanvas" width="220" height="140"></canvas>
+      </div>
+      <button id="togglePanelBtn" title="显示/隐藏控制面板 (H)">⚙ 控制台</button>
+    </div>
+
+    <aside id="controlPanel">
+      <div class="panelHeader">
+        <div>
+          <h1>Azure Magus <span>3D</span></h1>
+          <p class="subtitle">Real-Time Three.js Cel + SpringBone + VRM 1.0</p>
+        </div>
+        <a id="downloadVrmBtn" href="/model/azure_magus_vroid.vrm" download="azure_magus_vroid.vrm" title="下载 VRM 1.0 模型用于 Warudo / VSeeFace">⬇ VRM</a>
+      </div>
+
+      <section class="card">
+        <h2>机位与服装 Camera &amp; Outfit</h2>
+        <div class="btnGrid cols-3">
+          <button class="camBtn active" data-cam="bust">半身口播</button>
+          <button class="camBtn" data-cam="face">面部特写</button>
+          <button class="camBtn" data-cam="full">全身展示</button>
+          <button class="camBtn" data-cam="threeQuarter">3/4 视角</button>
+          <button class="camBtn" data-cam="side">侧面轮廓</button>
+          <button class="camBtn" data-cam="back">背面蝴蝶结</button>
+        </div>
+        <div class="row mt8">
+          <button id="outfitIvoryBtn" class="pill active">象牙白水手服</button>
+          <button id="outfitNavyBtn" class="pill">冬款深蓝水手服</button>
+        </div>
+        <label class="toggleRow mt8">
+          <input type="checkbox" id="turntableChk" />
+          <span>360° 展台缓转 (Turntable)</span>
+        </label>
+        <label class="toggleRow">
+          <input type="checkbox" id="outlineChk" checked />
+          <span>日系手绘描边 (Silhouette Ink)</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>表情快捷切换 Expressions (1-8)</h2>
+        <div class="btnGrid cols-2">
+          <button class="exprBtn active" data-expr="neutral">1 · 凛冽日常</button>
+          <button class="exprBtn" data-expr="happy">2 · 温柔微笑 ^^</button>
+          <button class="exprBtn" data-expr="surprised">3 · 天然呆惊讶</button>
+          <button class="exprBtn" data-expr="stern">4 · 魔术师冷冽</button>
+          <button class="exprBtn" data-expr="blink">5 · 闭目静思</button>
+          <button class="exprBtn" data-expr="winkL">6 · 眨眼 Wink</button>
+          <button class="exprBtn" data-expr="talkA">7 · 朗声开口 A</button>
+          <button class="exprBtn" data-expr="talkO">8 · 轻声惊讶 O</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3D 动作包 Actions (Q-Y)</h2>
+        <div class="btnGrid cols-3">
+          <button class="actionBtn active" data-action="idle">Q · 待机</button>
+          <button class="actionBtn" data-action="wave">W · 挥手</button>
+          <button class="actionBtn" data-action="think">E · 思考</button>
+          <button class="actionBtn" data-action="cheer">R · 欢呼</button>
+          <button class="actionBtn" data-action="cast">T · 施法</button>
+          <button class="actionBtn" data-action="bow">Y · 致谢</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>面捕与配音驱动 Tracking &amp; Lip-Sync</h2>
+        <div class="row">
+          <button id="startCamBtn" class="accent">开启本地面捕</button>
+          <button id="startMicBtn">实时麦克风口型</button>
+        </div>
+        <label class="toggleRow mt8">
+          <input type="checkbox" id="privacyChk" checked />
+          <span>面捕隐私点云模式（不露脸）</span>
+        </label>
+        <div class="row mt8">
+          <label class="fileBtn">
+            导入配音 (.mp3/.wav)
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+          </label>
+          <button id="playRecordAudioBtn" disabled>播放并自动录制</button>
+        </div>
+        <div id="audioStatus" class="hintText">未加载配音文件</div>
+      </section>
+
+      <section class="card">
+        <h2>场景与 60FPS 透明录制 Scene &amp; Export</h2>
+        <div class="row">
+          <select id="bgSelect">
+            <option value="studio3d" selected>3D 午夜洋馆书房</option>
+            <option value="studio3d_loop">3D 动态星尘循环</option>
+            <option value="lightStudio">纯净浅灰展棚</option>
+            <option value="transparent">透明底 (OBS / 剪映Alpha)</option>
+            <option value="green">绿幕抠像</option>
+          </select>
+          <select id="aspectSelect">
+            <option value="16:9" selected>16:9 横屏</option>
+            <option value="9:16">9:16 竖屏</option>
+            <option value="1:1">1:1 方形</option>
+          </select>
+        </div>
+        <div class="row mt8">
+          <button id="recordBtn" class="danger">● 开始 60FPS 录制</button>
+          <button id="copyObsBtn">复制 OBS 透明源</button>
+        </div>
+        <div class="hintText mt6">左键 360° 旋转 · 1-8 表情 · Q-Y 动作 · O 换装 · H 隐藏面板</div>
+      </section>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

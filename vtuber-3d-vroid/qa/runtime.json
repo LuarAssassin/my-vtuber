@@ -1,0 +1,60 @@
+{
+  "azure_magus_vroid": {
+    "humanoid": 54,
+    "expressions": 70,
+    "frames": 56,
+    "springs": 15
+  },
+  "azure_magus_vroid_navy": {
+    "humanoid": 54,
+    "expressions": 70,
+    "frames": 56,
+    "springs": 15
+  },
+  "fps": 58.81888520448445,
+  "mock_camera": true,
+  "recording": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "120/1",
+        "avg_frame_rate": "0/0",
+        "tags": {
+          "alpha_mode": "1"
+        }
+      },
+      {
+        "codec_name": "opus",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "tags": {}
+      }
+    ]
+  },
+  "decodedAlpha": [
+    2,
+    255
+  ],
+  "fps_from_packet_timestamps": 59.53582240161453,
+  "recorded_frames": 119,
+  "decoded_corner_range": [
+    0,
+    2
+  ],
+  "decoded_body_range": [
+    255,
+    255
+  ],
+  "raw_error_channel": [
+    "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+  ],
+  "warnings": [
+    "W1218 07:36:00.991000 2136208 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.",
+    "W1218 07:36:01.054000 2136208 gl_context.cc:1118] OpenGL error checking is disabled"
+  ],
+  "errors": []
+}

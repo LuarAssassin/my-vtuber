@@ -1,0 +1,23 @@
+{
+  "name": "azure-magus-3d-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5178 --strictPort --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5178 --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "@types/three": "^0.172.0",
+    "ajv": "^8.20.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.6"
+  }
+}

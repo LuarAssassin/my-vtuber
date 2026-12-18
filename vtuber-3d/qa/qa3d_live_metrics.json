@@ -1,0 +1,16 @@
+{
+  "stats": {
+    "ready": true,
+    "springs": 55,
+    "outfit": "ivory",
+    "expression": "neutral"
+  },
+  "idle_mean_absolute_delta": {
+    "head": 12.132,
+    "shoulders": 14.074
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "cornerAlpha": 0,
+  "bodyAlpha": 255
+}

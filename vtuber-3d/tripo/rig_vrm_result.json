@@ -1,0 +1,21 @@
+{
+  "request_id": "097160f0-9ead-9bb7-a85c-1d50480b7300",
+  "model": "Tripo/Tripo-AutoRig",
+  "output": {
+    "task_id": "311e796d-37fb-403d-86da-d563f23c10c1",
+    "task_status": "SUCCEEDED",
+    "submit_time": "2026-12-14 14:30:35.484",
+    "scheduled_time": "2026-12-14 14:30:35.539",
+    "end_time": "2026-12-14 14:30:51.951",
+    "results": [
+      {
+        "rendered_image_url": "https://openapi.cdn.tripo3d.com/tcli_809fff6beef64d2596f94523cdda86ea/20261214/6ae53bcf-7faf-4a31-968e-6bbb76613919/legacy_mesh.webp?auth_key=1797237051-ecltdife-0-42b5c156b17e8d6f504d23cccff4c04d",
+        "model_url": "https://openapi.cdn.tripo3d.com/tcli_809fff6beef64d2596f94523cdda86ea/20261214/6ae53bcf-7faf-4a31-968e-6bbb76613919/tripo_rigging_6ae53bcf-7faf-4a31-968e-6bbb76613919.glb?auth_key=1797237051-saipupmp-0-577ac7b36e42c17831e7b9d7e152b9ee"
+      }
+    ]
+  },
+  "usage": {
+    "3d_task_type": "auto-rig",
+    "credits_consumed": 25
+  }
+}

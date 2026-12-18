@@ -73,3 +73,29 @@ blender --background blender/studio_mansion.blend --python blender/render_studio
 # Run Playwright multi-segment visual QA capture suite
 python scripts/qa_closeup_suite.py 5173
 ```
+
+---
+
+## 3D VTuber & Automated 3D Animation Pipelines
+
+In addition to the Zero-SDK WebGL2 2D Studio (`studio/`), this repository includes three isolated 3D tracks built with Blender 5.3, VRoid/VRM 1.0, Three.js, and iterative visual QA:
+
+### 1. VRoid-Base 3D Anime VTuber Studio (`vtuber-3d-vroid/`) — Recommended 3D Route
+Clean quad-topology anime heroine built on Pixiv's VRoid standard with **56/56 native facial blendshapes**, **54 VRM 1.0 humanoid bones**, dual Western sailor outfits (Ivory & Winter Navy), sculpted 3D silver star brooch, local MediaPipe ARKit 52 tracking, audio lip-sync, 60 FPS transparent Alpha WebM recording, and **6 hotkey-triggered 3D actions (`Q–Y`)**:
+- `Q` Idle · `W` Wave Greeting · `E` Think Pose · `R` Cheer Bounce · `T` Arcane Cast · `Y` Graceful Bow
+- Live Studio & OBS Source: `cd vtuber-3d-vroid/studio && npm install && npm run dev` (`?obs=1&bg=transparent&outfit=navy`)
+- Exported VRM 1.0 models (`0` glTF/VRM schema errors): `vtuber-3d-vroid/blender/azure_magus_vroid.vrm` & `azure_magus_vroid_navy.vrm`
+
+![VRoid 3D Studio & 6 Actions](vtuber-3d-vroid/qa/qa_vroid_actions.png)
+
+### 2. Kling 4.5 Reference Video → Automated Blender 3D Keyframe Animation (`vtuber-3d-anim/`)
+Replicates the **Reference Video → AI Keyframe Animation (V01–V25 iterative visual alignment) → Blender 5.3 Render** pipeline on the Winter Navy 3D heroine:
+- 180 frames @ 24 FPS (7.5s full greeting + martial-arts combo + 360° airborne spin kick)
+- 12-bone radial pleated skirt rig with per-frame leg-capsule clearance (`0` thigh-skirt intersecting frames across all 180 frames + 120 spin sub-samples)
+- `0.000762 mm` max planted-foot grounding error, 84 GLB animation channels
+- Outputs: `vtuber-3d-anim/out/comparison_ref_vs_3d.mp4`, `azure_magus_action_solo.mp4`, `comparison_keyframes_sheet.jpg`, `spin_transition_strip.jpg`, `azure_magus_action.blend`, and `azure_magus_action.glb`
+
+![Kling-to-3D Motion Study V25](vtuber-3d-anim/out/comparison_keyframes_sheet.jpg)
+
+### 3. Tripo-H3.1 + Tripo-AutoRig 3D Pipeline (`vtuber-3d/`)
+Experimental AI image-to-3D (`Tripo-H3.1 Ultra` + `Tripo-AutoRig` VRM) + Blender cel-shading + Three.js Studio prototype preserved separately for side-by-side comparison.

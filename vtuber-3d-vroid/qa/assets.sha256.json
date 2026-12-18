@@ -1,0 +1,27 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "758F67E2B8407E3854F4D6266DE436193FDB59B33FD3D4B181CB1EAA61533294",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\blender\\azure_magus_vroid.blend"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "8A620CB7974A1E2D9E7CC2C35186E428D60C616790F87AC70904AEAC3A932C37",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\blender\\azure_magus_vroid.glb"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "ED659F696963799C453DE99B70C0847DC3C5BE30A4E6E2FA9CCCFEEBF22AD162",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\blender\\azure_magus_vroid.vrm"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "1EC4008526E8D63F93F9367B506F2EAA7AF7FFF41494168E0D4CB8B5DAF23E41",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\blender\\azure_magus_vroid_navy.glb"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "886D44375A422B552AE2E23F758C29D5ED6827D7AB8AA86CEB3A769A637712B7",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\blender\\azure_magus_vroid_navy.vrm"
+  }
+]

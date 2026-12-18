@@ -1,0 +1,144 @@
+{
+  "blender": "5.3.0",
+  "restPose": true,
+  "maxRestMatrixResidual": 5.960463766996327e-08,
+  "smilePreviews": 4,
+  "packedImages": 26,
+  "meshes": {
+    "Face": {
+      "vertices": 2054,
+      "faces": 3158,
+      "quads": 0
+    },
+    "Body": {
+      "vertices": 3946,
+      "faces": 5804,
+      "quads": 48
+    },
+    "Atelier_Crown": {
+      "vertices": 1971,
+      "faces": 1872,
+      "quads": 1872
+    },
+    "Atelier_Silk": {
+      "vertices": 18503,
+      "faces": 15905,
+      "quads": 15905
+    },
+    "Atelier_Fringe": {
+      "vertices": 7839,
+      "faces": 6760,
+      "quads": 6760
+    },
+    "Atelier_Seam": {
+      "vertices": 498,
+      "faces": 400,
+      "quads": 400
+    },
+    "Atelier_Under": {
+      "vertices": 7533,
+      "faces": 6544,
+      "quads": 6544
+    },
+    "Atelier_Braid": {
+      "vertices": 5478,
+      "faces": 4920,
+      "quads": 4920
+    },
+    "Atelier_Rib": {
+      "vertices": 3100,
+      "faces": 2720,
+      "quads": 2720
+    },
+    "Atelier_Bandeau": {
+      "vertices": 854,
+      "faces": 728,
+      "quads": 728
+    },
+    "Atelier_Velvet": {
+      "vertices": 1459,
+      "faces": 1304,
+      "quads": 1304
+    },
+    "Atelier_Midnight": {
+      "vertices": 1777,
+      "faces": 1520,
+      "quads": 1520
+    },
+    "Atelier_Neck": {
+      "vertices": 493,
+      "faces": 448,
+      "quads": 448
+    },
+    "Atelier_Ivory": {
+      "vertices": 11135,
+      "faces": 10752,
+      "quads": 10752
+    },
+    "Atelier_Serge": {
+      "vertices": 4579,
+      "faces": 4320,
+      "quads": 4320
+    },
+    "Atelier_Hem": {
+      "vertices": 1163,
+      "faces": 804,
+      "quads": 804
+    },
+    "Atelier_Cuff": {
+      "vertices": 738,
+      "faces": 640,
+      "quads": 640
+    },
+    "Atelier_Silver": {
+      "vertices": 550,
+      "faces": 422,
+      "quads": 422
+    },
+    "Atelier_Collar": {
+      "vertices": 2970,
+      "faces": 2808,
+      "quads": 2808
+    },
+    "Atelier_Cravat": {
+      "vertices": 1464,
+      "faces": 1256,
+      "quads": 1256
+    },
+    "Atelier_Tie": {
+      "vertices": 1188,
+      "faces": 1024,
+      "quads": 1024
+    },
+    "Atelier_Trim": {
+      "vertices": 667,
+      "faces": 616,
+      "quads": 616
+    },
+    "Atelier_BlouseShade": {
+      "vertices": 350,
+      "faces": 288,
+      "quads": 288
+    },
+    "Atelier_Clavicle": {
+      "vertices": 228,
+      "faces": 180,
+      "quads": 180
+    },
+    "Atelier_Onyx": {
+      "vertices": 223,
+      "faces": 160,
+      "quads": 160
+    },
+    "Atelier_Steel": {
+      "vertices": 601,
+      "faces": 479,
+      "quads": 479
+    },
+    "Atelier_Glint": {
+      "vertices": 24,
+      "faces": 7,
+      "quads": 7
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "B86B0B8A66D48911431D6F920A5211A974226F83AA672ECA3F3DFADE58AC346E",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\base\\AvatarSample_A.vrm"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4A271BD3B5A3D19E054FD113EE154635B72E7141F4A8CCBCDBA3C7F9CEA6EE8D",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\base\\AvatarSample_B.vrm"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "12C2B97E95E700783A6A550DC0EEE2D7880AEEDCCEF9AE67BC4C5A2F0F2631A2",
+    "Path": "D:\\my-vtuber\\vtuber-3d-vroid\\base\\VRM1_Constraint_Twist_Sample.vrm"
+  }
+]

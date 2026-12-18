@@ -1,0 +1,42 @@
+{
+  "azure_magus_vroid.glb": {
+    "triangles": 3158,
+    "targets": 56,
+    "reference": "source with documented sculpt applied to absolute keys",
+    "max_rest_edit_m": 0.008624911308288574,
+    "max_authored_delta_change_m": 0.005178223364055157,
+    "max_position_error_m": 1.1920928955078125e-07,
+    "max_uv_error": 0.0,
+    "max_morph_delta_error_m": 1.7695128917694092e-07
+  },
+  "azure_magus_vroid.vrm": {
+    "triangles": 3158,
+    "targets": 56,
+    "reference": "source with documented sculpt applied to absolute keys",
+    "max_rest_edit_m": 0.008624911308288574,
+    "max_authored_delta_change_m": 0.005178223364055157,
+    "max_position_error_m": 1.1920928955078125e-07,
+    "max_uv_error": 0.0,
+    "max_morph_delta_error_m": 1.7695128917694092e-07
+  },
+  "azure_magus_vroid_navy.glb": {
+    "triangles": 3158,
+    "targets": 56,
+    "reference": "source with documented sculpt applied to absolute keys",
+    "max_rest_edit_m": 0.008624911308288574,
+    "max_authored_delta_change_m": 0.005178223364055157,
+    "max_position_error_m": 1.1920928955078125e-07,
+    "max_uv_error": 0.0,
+    "max_morph_delta_error_m": 1.7695128917694092e-07
+  },
+  "azure_magus_vroid_navy.vrm": {
+    "triangles": 3158,
+    "targets": 56,
+    "reference": "source with documented sculpt applied to absolute keys",
+    "max_rest_edit_m": 0.008624911308288574,
+    "max_authored_delta_change_m": 0.005178223364055157,
+    "max_position_error_m": 1.1920928955078125e-07,
+    "max_uv_error": 0.0,
+    "max_morph_delta_error_m": 1.7695128917694092e-07
+  }
+}

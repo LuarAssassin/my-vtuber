@@ -1,0 +1,28 @@
+{
+  "joints": 55,
+  "humanoid": 54,
+  "presets": 10,
+  "normalized_vertices": 105387,
+  "iris_blink_morphs": 0,
+  "studio_upper_lid_max_arc_error_mm": {
+    "L_0.25": 0.000965,
+    "L_0.50": 1.4e-05,
+    "L_0.75": 0.00049,
+    "R_0.25": 0.000965,
+    "R_0.50": 1.4e-05,
+    "R_0.75": 0.00049
+  },
+  "jaw_drop_mm": {
+    "aa": 5.0,
+    "ih": 1.2,
+    "ou": 1.8,
+    "ee": 2.9,
+    "oh": 4.0
+  },
+  "public_sha256": {
+    "azure_magus_3d.glb": "ad8faafa695f1eae43bb37092b5ac10cf44c0a2915b402db43ea54a508d43ddc",
+    "azure_magus_3d.vrm": "5f2d9cc83e7d3f9036575515d1913073eef49407b3d3fb1b6ba7fc36ab74715f",
+    "tripo_albedo_ivory.png": "c9133c6192001437740f152fd5cae3b395153bbfd8a65fb80ccdf9a7b3b4c260",
+    "tripo_albedo_navy.png": "7e9ffcb37c4140bf0f6967b1fb63f95f13de221a30fc5a893d53469a9afe7005"
+  }
+}

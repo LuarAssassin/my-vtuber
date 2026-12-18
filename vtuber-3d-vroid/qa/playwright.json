@@ -1,0 +1,18 @@
+{
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "fps_display": "56 FPS",
+  "smile_alias_and_tracking_match": true,
+  "cornerAlpha": 0,
+  "bodyAlpha": 255,
+  "stats": {
+    "ready": true,
+    "springs": 20,
+    "outfit": "ivory",
+    "expression": "neutral"
+  },
+  "console_errors": 0,
+  "page_errors": 0,
+  "console": [],
+  "exceptions": [],
+  "bad_requests": []
+}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><link rel="icon" href="data:,"><title>VRM conformance smoke test</title></head><body>
+<script type="module">
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {VRMLoaderPlugin} from '@pixiv/three-vrm';
+import * as T from 'three';
+window.checkModel=async name=>{
+ const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
+ const {userData:{vrm}}=await loader.loadAsync('/model/'+name+'.vrm');
+ const controls=vrm.expressionManager;
+ const scene=new T.Scene();scene.add(vrm.scene,new T.AmbientLight(0xffffff,1));
+ const light=new T.DirectionalLight(0xfffaf5,2.35);
+ light.position.set(-1,2,4);scene.add(light);
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+ renderer.setSize(384,384);document.body.append(renderer.domElement);
+ const camera=new T.OrthographicCamera(-.145,.145,.145,-.145,.01,10);camera.position.set(0,1.425,2);
+ const frames=[];
+ const entries=Object.keys(controls.expressionMap).filter(n=>n.startsWith('Fcl')||n.startsWith('EyeExtra'));
+ for(const k of entries){
+   controls.resetValues();controls.setValue(k,1);vrm.update(1/60);renderer.render(scene,camera);
+   frames.push([k,renderer.domElement.toDataURL()]);
+ }
+ const stats={humanoid:Object.keys(vrm.humanoid.humanBones).length,expressions:Object.keys(controls.expressionMap).length,frames:frames.length,springs:vrm.springBoneManager.joints.size};
+ renderer.dispose();return {stats,frames};
+};
+</script></body></html>

@@ -1,0 +1,1092 @@
+{
+  "root": "D:\\my-vtuber\\vtuber-3d",
+  "production_sources": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\build_tripo_vtuber.py",
+      "bytes": 21751,
+      "sha256": "547f48403f31a513ca27767644280853f974ca308da4cda5675ae9ee77a285fd"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\sculpt_tripo.py",
+      "bytes": 9844,
+      "sha256": "e3b7163b6a422a595a565a0bc6f92768860fb311dbd7067252f3fee09c1c9ede"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\facial_surfaces.py",
+      "bytes": 9069,
+      "sha256": "f427c8ce4ee9363afca5e19b7ffb44c1fceeb010b92900c946e70757321e5e64"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\oral_cavity.py",
+      "bytes": 10647,
+      "sha256": "df8a83d6f7f307002ef40220ad9023a032cd39e667658dceb9dc4c51dcc4ee94"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\fringe.py",
+      "bytes": 6830,
+      "sha256": "f9a37c346e2118f0805cf969758952f71a9a7672532a4a3a03e1bd88a2bc915b"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\render_qa_3d.py",
+      "bytes": 7987,
+      "sha256": "aa6da6105130a816e95b2f63c231f404876d2010415799a06ba70b55af594ae3"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\make_tripo_textures.py",
+      "bytes": 14805,
+      "sha256": "b874a228a840bcf4256da54eb14c6d5f15c0233ab972231533d8c977339be78f"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\surface_paint.py",
+      "bytes": 12218,
+      "sha256": "1e2197063e00a24f82fd15b7323e52b864789f2317fed1808ee05feba41c2c5b"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\pack_vrm.py",
+      "bytes": 8278,
+      "sha256": "f60dee2986ff92b1378d07f175408959f0a946ab50361390b34d6e3bd68df78d"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\qa_studio_3d.py",
+      "bytes": 10285,
+      "sha256": "9519c1f45a5722b25d91839ec4ad64aac51501502a845db43e4e54bc6dc5435e"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\stitch_qa_3d.py",
+      "bytes": 2392,
+      "sha256": "80208839cbbe46d9a9cf51830247129316553a364c23bf256c7643f982079b55"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\soul_sheet.py",
+      "bytes": 3127,
+      "sha256": "9537bb796c2aff0dd69a40194f2e21bff90c002bc27cd223d1654080a98aeb4c"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\rebuild_3d.py",
+      "bytes": 3125,
+      "sha256": "8a08aab5199dd8628563c98830edfb3188f46f37fb26bc8cb001dc69f69c21c7"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\verify_avatar.py",
+      "bytes": 5831,
+      "sha256": "6bfd29e5d364494ceeb716d5511daad05e8c3bf805cc3ec2356ffe248c8732f1"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\scripts\\avatar_inventory.py",
+      "bytes": 3184,
+      "sha256": "f491e947a2e285f9b6fc22a725def238886cba880be35978caa2bd0c0d17821b"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\src\\engine\\celShader.ts",
+      "bytes": 8415,
+      "sha256": "2ba83fa14c526d7bd070482968c21f61fda100c850f48d66bbd09d32ea48a489"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\src\\engine\\avatarController.ts",
+      "bytes": 12608,
+      "sha256": "a412e6a9c9c176686846632f90b8029ab1fec00f76b3b1f7a16d148627d10868"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\src\\main.ts",
+      "bytes": 16625,
+      "sha256": "7725a2988f8736dedc1714d9e5f786b8a4d44b8d4a86c405705c79c1059c4f5f"
+    }
+  ],
+  "validation_helpers": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\_tmp\\validate.cjs",
+      "bytes": 544,
+      "sha256": "bd841f8800911670ecd07bf8179a8120dfadd0b1f9232c9cd52c71c0ddf5cb77"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\_tmp\\validate_schema.py",
+      "bytes": 1442,
+      "sha256": "d07ae4571623d75a92e910b0c990614ae93a8ebdfdf5e5e616847c9ab352a815"
+    }
+  ],
+  "models": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\azure_magus_tripo.blend",
+      "bytes": 20337920,
+      "sha256": "e3b97b8135324fb599b4676563864a5498e101c0fdc97732253f2e67269f57ee"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\azure_magus_3d.glb",
+      "bytes": 11576680,
+      "sha256": "ad8faafa695f1eae43bb37092b5ac10cf44c0a2915b402db43ea54a508d43ddc"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\blender\\azure_magus_3d.vrm",
+      "bytes": 11583848,
+      "sha256": "5f2d9cc83e7d3f9036575515d1913073eef49407b3d3fb1b6ba7fc36ab74715f"
+    }
+  ],
+  "textures": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\textures\\tripo_albedo_ivory.png",
+      "bytes": 3765395,
+      "sha256": "c9133c6192001437740f152fd5cae3b395153bbfd8a65fb80ccdf9a7b3b4c260"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\textures\\tripo_albedo_navy.png",
+      "bytes": 3748295,
+      "sha256": "7e9ffcb37c4140bf0f6967b1fb63f95f13de221a30fc5a893d53469a9afe7005"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\textures\\tripo_iris.png",
+      "bytes": 71808,
+      "sha256": "233b1c41518857d1e00a9e8dcb5b1eb4ae6ee08d36a836ec1d967ec0f4c71bb7"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\textures\\tripo_locks.png",
+      "bytes": 34072,
+      "sha256": "a45ad3dec1babd7f004378aa4cced536c1905343ae14140267a410a43bf96dc6"
+    }
+  ],
+  "intermediates": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\tripo\\semantic_uv_masks.json",
+      "bytes": 5546499,
+      "sha256": "3f112f54c31e5b159ae983e711f92176a69cbe72b661d875be212d8b5ed617c9"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\_tmp\\surface.npz",
+      "bytes": 6806663,
+      "sha256": "94c109320bad51c391f05cc7c9c6933a8a8167787dd18134a1c0cd7a766479e8"
+    }
+  ],
+  "studio_public": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\public\\model\\azure_magus_3d.glb",
+      "bytes": 11576680,
+      "sha256": "ad8faafa695f1eae43bb37092b5ac10cf44c0a2915b402db43ea54a508d43ddc"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\public\\model\\azure_magus_3d.vrm",
+      "bytes": 11583848,
+      "sha256": "5f2d9cc83e7d3f9036575515d1913073eef49407b3d3fb1b6ba7fc36ab74715f"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\public\\textures\\tripo_albedo_ivory.png",
+      "bytes": 3765395,
+      "sha256": "c9133c6192001437740f152fd5cae3b395153bbfd8a65fb80ccdf9a7b3b4c260"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\public\\textures\\tripo_albedo_navy.png",
+      "bytes": 3748295,
+      "sha256": "7e9ffcb37c4140bf0f6967b1fb63f95f13de221a30fc5a893d53469a9afe7005"
+    }
+  ],
+  "studio_dist": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\model\\azure_magus_3d.glb",
+      "bytes": 11576680,
+      "sha256": "ad8faafa695f1eae43bb37092b5ac10cf44c0a2915b402db43ea54a508d43ddc"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\model\\azure_magus_3d.vrm",
+      "bytes": 11583848,
+      "sha256": "5f2d9cc83e7d3f9036575515d1913073eef49407b3d3fb1b6ba7fc36ab74715f"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\textures\\tripo_albedo_ivory.png",
+      "bytes": 3765395,
+      "sha256": "c9133c6192001437740f152fd5cae3b395153bbfd8a65fb80ccdf9a7b3b4c260"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\textures\\tripo_albedo_navy.png",
+      "bytes": 3748295,
+      "sha256": "7e9ffcb37c4140bf0f6967b1fb63f95f13de221a30fc5a893d53469a9afe7005"
+    }
+  ],
+  "web_build": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\assets\\index-DEXLdsZC.js",
+      "bytes": 738182,
+      "sha256": "98f322e35ecec6e2c084cd145d323dd14d3a82c84be39f8ec13ca63b12a4e8e1"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\assets\\index-EAshy81m.css",
+      "bytes": 4638,
+      "sha256": "57738971dc18ba7e05186abcd29c0ac4af2c05775d7206ac87ecc82a98d99bae"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\studio\\dist\\index.html",
+      "bytes": 5402,
+      "sha256": "aea234e23d29a0eb01910360b8b7ce67289ae6f6b949fea579715a48080a6988"
+    }
+  ],
+  "sheets": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_turnaround.png",
+      "bytes": 632224,
+      "sha256": "7c379f82cd8c22c11addd6c3ff932c76beb6ca46ffbb82095d646def27968cda"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_face_expressions.png",
+      "bytes": 1011656,
+      "sha256": "4273e6a26755e9a7f1398744c6619ee018bafb3b25901a7a67a8d48b7a17f7ad"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_studio_live.png",
+      "bytes": 1005688,
+      "sha256": "b25f064864773781fbe94c4f7a724a638e333c301ace04af6383fac37f1d7786"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_macro.png",
+      "bytes": 1181692,
+      "sha256": "cd0be9ec9c4ccd1989ccc53926e4da6ac252d377de86a0808f01b5f65db45af3"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_navy_detail.png",
+      "bytes": 399977,
+      "sha256": "bbcd8c74c668ef67f63d1b509677057943695cba33e80d5894b13aaec84523f2"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_head_turn.png",
+      "bytes": 572041,
+      "sha256": "a8b5185600bb942f98e8c7f827f0bf712ac291c849292fcc82a13445791d5b3c"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_soul_acceptance.png",
+      "bytes": 3149753,
+      "sha256": "44d3341dd99028a250f8e59bb7cbebe16c0ff26d82710a6442b021f56ec35891"
+    }
+  ],
+  "checks": [
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_integrity.json",
+      "bytes": 830,
+      "sha256": "40f905a23d7436bbe812e27ca03fefcee1f41f8bf9f3a4ffc0817793c2443e2d"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\qa3d_live_metrics.json",
+      "bytes": 290,
+      "sha256": "17d33f4dc12c739e6d052e14840d2281759044f4bf4066605b5e94d3117ff2e6"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\validation_glb.json",
+      "bytes": 5426,
+      "sha256": "16a745edc9e4896e28b8cfbeaeede94d448a439a8351cb60e9239820c01e58de"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\validation_vrm.json",
+      "bytes": 5668,
+      "sha256": "a905e5112b479b6973958dbe9791173f15890dd15201c32b7ae8e4d1211f791a"
+    },
+    {
+      "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\validation_vrm_schema.txt",
+      "bytes": 27,
+      "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+    }
+  ],
+  "archive": {
+    "01": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01\\qa3d_face_expressions.png",
+        "bytes": 1024725,
+        "sha256": "9d00bf1d775e34052cdadb4aca9a8b39cdfe6c54a44bfcb875666d107de3b2b3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01\\qa3d_macro.png",
+        "bytes": 1267419,
+        "sha256": "b7a598879d90928fce4cdf205dc78acb2d29f1f4c0d8bb41787b38bc8076adf9"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01\\qa3d_navy_detail.png",
+        "bytes": 399129,
+        "sha256": "8ac7b1c0544a99866f77721b4421ef64182a4598a3899332bddfb51ca7427288"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01\\qa3d_studio_live.png",
+        "bytes": 1026630,
+        "sha256": "0eeb5e27f0d0b71d07247ee29ab102cd3811a893ba60b0a8cea93b293e8d54e8"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01\\qa3d_turnaround.png",
+        "bytes": 635888,
+        "sha256": "b43d7fb861b649dafb2b4b82daf42ad0a776cc6248280bc38366b5bdf046556f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\01.log",
+        "bytes": 2849,
+        "sha256": "a25298d8e5331c30b93071559a0ab9977580300ffbd2445f3bf1085bba388d25"
+      }
+    ],
+    "02": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02\\qa3d_face_expressions.png",
+        "bytes": 1021206,
+        "sha256": "67f0206d2baf8cac6ab49a811d893cea51d0d3c4fa08b8fdba51e05f9c91803f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02\\qa3d_macro.png",
+        "bytes": 1235958,
+        "sha256": "be372c94ee39a196bdc31df5b7a2cd8d3a2dd587e2186e3360082a75f3266ab2"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02\\qa3d_navy_detail.png",
+        "bytes": 400218,
+        "sha256": "77c906397a0cffcccdd3a559ae907af0de09c5040a9087157f6dcaeafd2ae434"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02\\qa3d_studio_live.png",
+        "bytes": 1024831,
+        "sha256": "8d7cc3d1d1b8a3968d8a94034e405975e29ab9eee803ff58f951eb99b5a4d0cd"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02\\qa3d_turnaround.png",
+        "bytes": 635997,
+        "sha256": "d9412509245c057717ab0d341f4b125454b6b29681789d4d0afe56fc9634499f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\02.log",
+        "bytes": 7124,
+        "sha256": "bad4365122173a1a246b3c394c5c1beed0cdda69566d892a47f2ebb745dfb23c"
+      }
+    ],
+    "03": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03\\qa3d_face_expressions.png",
+        "bytes": 1012044,
+        "sha256": "bbe9ba66e45a2256bb86a2c79fd3d28ce61bf034f2e07f36a9b3de692b3c2213"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03\\qa3d_macro.png",
+        "bytes": 1201640,
+        "sha256": "857ba57bd2b1d71c29fe8ed0a3a1a4892a89ff8388b93942bd7342fd41066edc"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03\\qa3d_navy_detail.png",
+        "bytes": 400236,
+        "sha256": "2b4755de9e111ca1fe3f623a88bf958c1467a7cbf0458507308ef8cdce3d61a7"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03\\qa3d_studio_live.png",
+        "bytes": 1018185,
+        "sha256": "0be4a90996fdb2aac0a2c6beceeff01e066a17a266f948250593d6f1828a2ade"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03\\qa3d_turnaround.png",
+        "bytes": 635707,
+        "sha256": "13d7339fad44cd2b81c9b621ba3ca148b3bffee8daf7f69f4069be10773d9cf4"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\03.log",
+        "bytes": 7218,
+        "sha256": "f8cec8ea6dd478fcb95643bc4a3fa645162757a78a50616294783f0f384eb253"
+      }
+    ],
+    "04": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_face_expressions.png",
+        "bytes": 1014349,
+        "sha256": "3ac05dbf2ff1d614607878db108861768035343df697f1b7aab214875d0544cc"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_head_turn.png",
+        "bytes": 594479,
+        "sha256": "76d519ed12402c59b74686c62b89674e7681b99f5c288ab3313494e743835f0a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_macro.png",
+        "bytes": 1204049,
+        "sha256": "896321706feb3c8d79de004f7d9ba298cd780ff54aa73aa58eb8edbd12cf09a6"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_navy_detail.png",
+        "bytes": 400768,
+        "sha256": "0174b3e28f8dcea3d6b2e9fa6870bb4330e031529b44d930a15cba22d5fa6c59"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_studio_live.png",
+        "bytes": 1018055,
+        "sha256": "3a1780ff17b66570a5a31527217dcd9ee16f006fd34aae9b4aae6129f1c31747"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04\\qa3d_turnaround.png",
+        "bytes": 635813,
+        "sha256": "ad5d813fccccbbfde2f1a6c8e9f0ee701c8a5da0d4e28ab2edc3ffc7a98f64fc"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\04.log",
+        "bytes": 7681,
+        "sha256": "5b6362d9f59de03523e111a8c2d35f2a25b8430121337512eaa2da91217481f4"
+      }
+    ],
+    "05": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_face_expressions.png",
+        "bytes": 1013792,
+        "sha256": "adedfc100e96cda6581ae41923b60daee8d6b0e2e2a9cb5083c5eb11b3a85f86"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_head_turn.png",
+        "bytes": 591818,
+        "sha256": "61379fcdd497897214d0de075268f94622b931e6b6f66f8fbf567280cacf338a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_macro.png",
+        "bytes": 1196475,
+        "sha256": "52a99c1107b78b7d940e7fdb1f6bbaa71b40c3dae0d1b4d680cc9fde063a45a1"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_navy_detail.png",
+        "bytes": 399690,
+        "sha256": "b57c574853f0fa7155f3db1e5775fc8e15b40aafafb4cbc33f41ee2ab1b70730"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_studio_live.png",
+        "bytes": 1017140,
+        "sha256": "912e7d0c9fb8e1917436b71681c6cf988841ecaaa5f465cbe645423add331bea"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05\\qa3d_turnaround.png",
+        "bytes": 635668,
+        "sha256": "77eb545587adbd58d2205e291de5f42844a291e290085b1fb27a8a9c3bbd26a9"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\05.log",
+        "bytes": 7879,
+        "sha256": "00acf15f724250cd386db93fd954500400c4a5f214a23277cc04090adf2fd45e"
+      }
+    ],
+    "06": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_face_expressions.png",
+        "bytes": 1013785,
+        "sha256": "e30dff6d95acda833df15831902fa368799de5661059f4a60648a6a9c1a3f34a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_head_turn.png",
+        "bytes": 591681,
+        "sha256": "662de66b0996cbaa9122cfe4ac2df3fd316acf7bb0bf4aa88d095b2bda761de2"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_macro.png",
+        "bytes": 1196857,
+        "sha256": "5fe407a5eb2364124091af9ca09debb3c83899cbc4d56670846d595647db7730"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_navy_detail.png",
+        "bytes": 399690,
+        "sha256": "bed10a26a3bf3ed836ab221f8ecaf9f2fb1839b0a2dfd844ad0837899ec06c85"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_studio_live.png",
+        "bytes": 1017027,
+        "sha256": "96516faffd3a7f360f158be87938c21adda502d5b4dbd82cc557279e2e6a40e6"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06\\qa3d_turnaround.png",
+        "bytes": 635647,
+        "sha256": "e4305aedd532352e113aded60c141cc39d577a2ee0678b6d98d007b512eee000"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\06.log",
+        "bytes": 8355,
+        "sha256": "d1c66a951cca2992bddd656fac2d65e6cf151e72197a54116312b3ef17549541"
+      }
+    ],
+    "07": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_face_expressions.png",
+        "bytes": 1013786,
+        "sha256": "172df1a2093594065d19c7234f8a55fb5ab3222f88df1b8ad6c1b47829fb027f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_head_turn.png",
+        "bytes": 591711,
+        "sha256": "df07194c4251c38629cf441dfb5b1650f0f50f58c9c4c41c54ec0a9c6d7b003f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_macro.png",
+        "bytes": 1196971,
+        "sha256": "02684af5921bea3953915b07477c8d62bbce527348abc918f39ab47b9f063803"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_navy_detail.png",
+        "bytes": 399690,
+        "sha256": "0a2389190b77c6746a348534df77cab86274a3aa4b898e5c2feb113fc04d7325"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_studio_live.png",
+        "bytes": 1017026,
+        "sha256": "dfba8efa2c6306c85b150f6dba97da3980cce74db7b25bf9c22c75833c15ff62"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07\\qa3d_turnaround.png",
+        "bytes": 635643,
+        "sha256": "466415dcbd3d58dc3c449b0fd1ed32f144d8c4cd4370d611279100b3a744e55b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\07.log",
+        "bytes": 8355,
+        "sha256": "2a78836db8c78b52a0c84567b547ad6aa6429484648995319c535134211f4098"
+      }
+    ],
+    "08": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_face_expressions.png",
+        "bytes": 1013786,
+        "sha256": "172df1a2093594065d19c7234f8a55fb5ab3222f88df1b8ad6c1b47829fb027f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_head_turn.png",
+        "bytes": 591711,
+        "sha256": "df07194c4251c38629cf441dfb5b1650f0f50f58c9c4c41c54ec0a9c6d7b003f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_macro.png",
+        "bytes": 1196971,
+        "sha256": "02684af5921bea3953915b07477c8d62bbce527348abc918f39ab47b9f063803"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_navy_detail.png",
+        "bytes": 399690,
+        "sha256": "6c00339ef5e176093b5790c351484c5ff13e8ce715b937724fcea3c7fa7b0e6b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_studio_live.png",
+        "bytes": 1017026,
+        "sha256": "dfba8efa2c6306c85b150f6dba97da3980cce74db7b25bf9c22c75833c15ff62"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08\\qa3d_turnaround.png",
+        "bytes": 635643,
+        "sha256": "466415dcbd3d58dc3c449b0fd1ed32f144d8c4cd4370d611279100b3a744e55b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\08.log",
+        "bytes": 8355,
+        "sha256": "54a83d1267b7a69ed6ea2d29e6945c72ab09b246447854346085067da55fea7d"
+      }
+    ],
+    "baseline": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\baseline\\qa3d_face_expressions.png",
+        "bytes": 1049579,
+        "sha256": "39b2eec55bd888a52f41e25bd9d8d52c8af6be17ea77c752df7df7e42c52883a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\baseline\\qa3d_studio_live.png",
+        "bytes": 1027131,
+        "sha256": "b4a6f082e10f87615d8f70b404067042c3fcfb37cb70398ab7cbe71c884c6f66"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\baseline\\qa3d_tripo_oriented.png",
+        "bytes": 1265308,
+        "sha256": "782f14c071497be6dd509a6aeb50d7dab3218c632582d840f273a6ed88168d48"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\baseline\\qa3d_tripo_raw.png",
+        "bytes": 1220311,
+        "sha256": "ef836941a05d2c225b6b75f1f8e700c2219f7b5b239d9091254d3be7db67f663"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\baseline\\qa3d_turnaround.png",
+        "bytes": 641767,
+        "sha256": "76c22bce477baade440b78539a74b51c74c8d9a2033f00cf62eefb22e6f374cd"
+      }
+    ],
+    "soul01": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_face_expressions.png",
+        "bytes": 1012267,
+        "sha256": "0d060cc0d6e015b9f6cf35b8a73840258e91847ba38e846dfafd1c8b3cb7e2cc"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_head_turn.png",
+        "bytes": 570534,
+        "sha256": "885d80268ea8f311a5b21ccc4b7aeb9edad00414f4c308dec699d418f18739f9"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_integrity.json",
+        "bytes": 505,
+        "sha256": "ccb4f74a842f1c5af407adcf4a176ca2551b8720b1fd215e6fcd6b54db76d51b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_live_metrics.json",
+        "bytes": 205,
+        "sha256": "7a9ee540489845fd438b660f4379334be55a113fbd09b9efc2fa4fc4733f779a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_macro.png",
+        "bytes": 1176235,
+        "sha256": "c227b52defb646fa9647e70b57ad0e74ad06ffdababd7037789a5b541772cefd"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_navy_detail.png",
+        "bytes": 404748,
+        "sha256": "bb57c270335f7b1343f3522c8a64eb468670818ce76f720901cfa277a5806560"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_soul_acceptance.png",
+        "bytes": 3281590,
+        "sha256": "cb30d657c8b56e5259655d22df6148399c086a5744958cc8752e91473f775411"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_studio_live.png",
+        "bytes": 1007054,
+        "sha256": "8163c84e4b6bfe2f35b3b74176acca6140a1c8775c49945b2e98b35ffcf58148"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\qa3d_turnaround.png",
+        "bytes": 631902,
+        "sha256": "3128c616ee761aa1e409e4c7df5b807effb78bd4cbccea0711351e01b8e00e87"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\validation_glb.json",
+        "bytes": 5607,
+        "sha256": "79eea6e5a670b0432619d67d99a53188f3184a4f1ef00562fda45bb12f72b6ed"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\validation_vrm.json",
+        "bytes": 5849,
+        "sha256": "e673dc7d059e30aee13799add4b9bc14efcac19a6903dc992a1641f884f76c14"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul01.log",
+        "bytes": 10063,
+        "sha256": "f6668ea072050eaaa8d22f4cfdb4d34972de24f455ae3983f4df19876c03e800"
+      }
+    ],
+    "soul02": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_face_expressions.png",
+        "bytes": 1008213,
+        "sha256": "4039c37af26cb80e3d76dbbf6146f7d28c918d224f69862af9491c07470e2477"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_head_turn.png",
+        "bytes": 570485,
+        "sha256": "8fb5e24e5c2240ea98ae33e269c1ccc6c544b1222f0a036f950d216f316538f6"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_integrity.json",
+        "bytes": 505,
+        "sha256": "27daa01dd72637f800c40ea9167540220531da12059042c6dbad7a09b7e1b765"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_live_metrics.json",
+        "bytes": 205,
+        "sha256": "7a9ee540489845fd438b660f4379334be55a113fbd09b9efc2fa4fc4733f779a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_macro.png",
+        "bytes": 1172068,
+        "sha256": "8361a0818a02d846434bc23d5c259908059186c1945b848e885885ae9497fd7d"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_navy_detail.png",
+        "bytes": 398523,
+        "sha256": "5dbe08dbb3e0562521136d5e24fb7fe75efc8abc321363457b99fea9dde2b008"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_soul_acceptance.png",
+        "bytes": 3145266,
+        "sha256": "dbdf6041c3074318b99fc247441e98f398d191e0f163feefaa516f0c395fb2d3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_studio_live.png",
+        "bytes": 1004831,
+        "sha256": "2877becec1961d1712a3ee1d2a3e4ef2c6121edf51f0a58755bf9cb6a2e4b44d"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\qa3d_turnaround.png",
+        "bytes": 632017,
+        "sha256": "5f9297b4c17c3eb401ac373664867a94cdbadfbbaad7eaf45b6c95f341821d1c"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "ed64a1322cb17246c7fe6fdd566e2886fd36343a4232ff07c9d6ab0e93d2d77a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "57d52a6d60bd98ca056d7dc7ae5e1de2e3098c021b8b17f4499ee027aed0cb94"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul02.log",
+        "bytes": 10063,
+        "sha256": "0e912ef62f680c6456a5b93be850dc84cd3bc7aa4fb8aa194c4893192d7a6cb7"
+      }
+    ],
+    "soul03": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_face_expressions.png",
+        "bytes": 1010410,
+        "sha256": "b5fb9a07d2be0b8271ecd8decb77a95a5da3ca9b9f02639814dec4edec0d71e8"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_head_turn.png",
+        "bytes": 570457,
+        "sha256": "52fe172513be4154d543df647838ebc0cbf3d80c8a3523ae98737f81f4951b4d"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_integrity.json",
+        "bytes": 637,
+        "sha256": "49138602ffdba0e994803cfc03cfb34679f45272a43874746e91990f8e1a7b46"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_live_metrics.json",
+        "bytes": 205,
+        "sha256": "7a9ee540489845fd438b660f4379334be55a113fbd09b9efc2fa4fc4733f779a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_macro.png",
+        "bytes": 1178500,
+        "sha256": "8c6c227f1c58a920ae2f45b3e5652406dfff6aff1d5ce3a055dae1b7e8e04f5e"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_navy_detail.png",
+        "bytes": 399910,
+        "sha256": "cb56ebaeead765bba3836cc2f3430221c58d737494c4d10bb8c19eacc56db3ad"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_soul_acceptance.png",
+        "bytes": 3146787,
+        "sha256": "8a82361d65497e135ae55e3158a3ebcc8fd9dd4fc1b8c983725216c73610e61a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_studio_live.png",
+        "bytes": 1005455,
+        "sha256": "7e97749128d3a52ea595c07afb45caf3c4760d6a458cd207297b17ddfc7715b8"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\qa3d_turnaround.png",
+        "bytes": 632153,
+        "sha256": "7390189b81771c3c5100e9f85e2cafea32107131ddfbc2751bc992e68717cca5"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "f6aef747ddd0e5f655c3dce95ecc024c302f71b838e79c4fb18da4cdce484777"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "f88ee0c349b690977af385bc9e00f9050ab70e29029d24e89473e5a72d70d92e"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul03.log",
+        "bytes": 10159,
+        "sha256": "a49c4a5f3e6b770feddfcff92169093ac865cfee4378d37243166cd6292d1d14"
+      }
+    ],
+    "soul04": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_face_expressions.png",
+        "bytes": 1011751,
+        "sha256": "ff1f549ce95f0d930189a43539444020122e87d7b898cf604f07eb6b2afaa61b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_head_turn.png",
+        "bytes": 571759,
+        "sha256": "c531e401efa84a1f6ccb22a341f501fd8022eeaedc2a33ec4d000b65467881fa"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_integrity.json",
+        "bytes": 637,
+        "sha256": "d343bd1065dc8129724282ee68ae292e97477802d8b7ba0a9f636206bbc3bbba"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_live_metrics.json",
+        "bytes": 205,
+        "sha256": "7a9ee540489845fd438b660f4379334be55a113fbd09b9efc2fa4fc4733f779a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_macro.png",
+        "bytes": 1181708,
+        "sha256": "095420f363405e29f26e69fdb7e67c69e165ceb32a1178c01c43123bf96c2c8b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_navy_detail.png",
+        "bytes": 400063,
+        "sha256": "36a8b7b21032b066486b9116cb37184cd441599f16ac03000ea00a683662c35a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_soul_acceptance.png",
+        "bytes": 3149163,
+        "sha256": "5dfe43182c6b9380be1cf3486bbcb526db0df011057df16b67f0ca11002a0b81"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_studio_live.png",
+        "bytes": 1005966,
+        "sha256": "754c91bb891801e9fd167c5dcd36054a7b789da03e63198dc74984a13365aeb2"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\qa3d_turnaround.png",
+        "bytes": 632087,
+        "sha256": "9a991bcb4ba796efc7fc7e3b1dceddf7a269b74637ee3f442263a76dc04e6d41"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "506bd126108d7176653956f24828b0823c10480658a38a6e34ecfb5523b83915"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "66e141558dc808922cc1b018226721c9c01e9a7ee330500e96c44bb25724f668"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul04.log",
+        "bytes": 10158,
+        "sha256": "1b3cec3145754acada1ecc37e568cd5663524a1025e74059922c00d2c6734282"
+      }
+    ],
+    "soul05": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\idle_0.png",
+        "bytes": 827944,
+        "sha256": "9c23836fdc18c6ada84710bb08df2815185883133372491785b6db0fe76db8d1"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\idle_1.png",
+        "bytes": 827737,
+        "sha256": "0260dfbdec0a3edd6c238205cdbb7fd6c9d23cbcc42fad36384f6405b85c5e3a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_face_expressions.png",
+        "bytes": 1011549,
+        "sha256": "8229ef0c00ced2106ae166bd83a67a657c8f10db9607476b5b19ff36d6617df3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_head_turn.png",
+        "bytes": 572087,
+        "sha256": "0cba366af9cbe0a62181f5c2667aa9e75b7fc06e9f1e58bdae24a92c4cae9384"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_integrity.json",
+        "bytes": 637,
+        "sha256": "418f833a89f1e9ab8f57be61d8d708e150df065cfb605fbe87225e2665bab095"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_live_metrics.json",
+        "bytes": 289,
+        "sha256": "16c875801734be74f89d24ca12ac5e272ac58115cdb17b68b933a453e54f066e"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_macro.png",
+        "bytes": 1182673,
+        "sha256": "846c1ffde37d7660c2da19b1f49bfdcb8baae1ae4d96e32f3a4c8f699a21121a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_navy_detail.png",
+        "bytes": 399977,
+        "sha256": "6fcff05f16a6b7f843d77529b1e3d02f8653df8c3c90a9ec3120eb246e1405c5"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_soul_acceptance.png",
+        "bytes": 3150185,
+        "sha256": "79fceeb9b7e13d12b1a5ce9732021e6c23f1d461a1822525b15afc7d310d494b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_studio_live.png",
+        "bytes": 1006053,
+        "sha256": "c8d585dcd2f7144dfb94d6249dc7a976c08ade0e3e35d25141ab303a2763deea"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\qa3d_turnaround.png",
+        "bytes": 632220,
+        "sha256": "b606508786a2163e88c49d969c6c00d06b2795d21ee08bd0814a41798d26f43c"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "f4ebbe3bee03139502407df8dc97689d227acca0bd5bdf7c8522f8791269dad7"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "b27c327c0cfa4f48cf2672639a59fc70509fe338e47f447133af38107d75157d"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul05.log",
+        "bytes": 10213,
+        "sha256": "13d5a2d6d9fa558c6229241a88cbde846d36eabf5e9d15964845e0612c43f326"
+      }
+    ],
+    "soul06": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\idle_0.png",
+        "bytes": 827557,
+        "sha256": "de118305529efdf281bbbb59347ae88baacc1aaa9ce4177c2399840c30e05bb1"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\idle_1.png",
+        "bytes": 827441,
+        "sha256": "30099a0f05de74a966f01dc2107619e054f127e952bd15a16a29ec91478b3c93"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_face_expressions.png",
+        "bytes": 1011538,
+        "sha256": "85d22b4d7593e454064af19752ce4100f7e7ee2d01aab0ccda8ff89ad662d371"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_head_turn.png",
+        "bytes": 572083,
+        "sha256": "7970beb1df4369455ca84c26140337ea4e0d3f93202c9a9880074032b19e06e0"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_integrity.json",
+        "bytes": 830,
+        "sha256": "8ab711468dd27423248b90fcbceb2585160a99e94152149b85988df9cf33548f"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_live_metrics.json",
+        "bytes": 290,
+        "sha256": "a91a41e7b46077d538a78ece58b3673ffae95f24a88a659c90b033a0947c2956"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_macro.png",
+        "bytes": 1182734,
+        "sha256": "c02b47b1c8a83d78554a95936f204e06fc2ff051a429c24c4562a5da22bb8338"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_navy_detail.png",
+        "bytes": 399977,
+        "sha256": "69cc03ea632e82c21075e4ae378e065860e49372a91ba8c57201bcaab5236750"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_soul_acceptance.png",
+        "bytes": 3150082,
+        "sha256": "96624f91f1e67047b19921008497a9e91ec7d1bdf41f3293d97558759cfb5280"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_studio_live.png",
+        "bytes": 1005648,
+        "sha256": "52b021a6037bbdfd02ca15c460725e0179de835b2769122007c34f1b049bffa5"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\qa3d_turnaround.png",
+        "bytes": 632211,
+        "sha256": "1b360f7faba601ef3032a2d06848ac28914bd1a1b3a6a82f298fde67a3cfc2e3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "3ff9991566952e5425ef62f2ef6508d2812fb6ed6bf3a5aed9d222889a26b3e7"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "666ab412c10781b00ccad3a715eabaa81facf1f858cd3c58175fce375dad3c13"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul06.log",
+        "bytes": 10369,
+        "sha256": "4afc389291c9c70a52e0927aaa72a2ca00d368ad05a3944e08cb19093fd2a204"
+      }
+    ],
+    "soul07": [
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\idle_0.png",
+        "bytes": 827847,
+        "sha256": "a6dc9761e870f18aa0e59ef64cc41c038b325303c61fb4fe899706efc4e04b47"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\idle_1.png",
+        "bytes": 827655,
+        "sha256": "feff0760b6b8558e8abcb39c5ed76aa1d59902e5177e9801d71bfc38c9de51a3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_face_expressions.png",
+        "bytes": 1011656,
+        "sha256": "4273e6a26755e9a7f1398744c6619ee018bafb3b25901a7a67a8d48b7a17f7ad"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_head_turn.png",
+        "bytes": 572041,
+        "sha256": "a8b5185600bb942f98e8c7f827f0bf712ac291c849292fcc82a13445791d5b3c"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_integrity.json",
+        "bytes": 830,
+        "sha256": "40f905a23d7436bbe812e27ca03fefcee1f41f8bf9f3a4ffc0817793c2443e2d"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_live_metrics.json",
+        "bytes": 290,
+        "sha256": "17d33f4dc12c739e6d052e14840d2281759044f4bf4066605b5e94d3117ff2e6"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_macro.png",
+        "bytes": 1181692,
+        "sha256": "cd0be9ec9c4ccd1989ccc53926e4da6ac252d377de86a0808f01b5f65db45af3"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_navy_detail.png",
+        "bytes": 399977,
+        "sha256": "bbcd8c74c668ef67f63d1b509677057943695cba33e80d5894b13aaec84523f2"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_soul_acceptance.png",
+        "bytes": 3149753,
+        "sha256": "44d3341dd99028a250f8e59bb7cbebe16c0ff26d82710a6442b021f56ec35891"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_studio_live.png",
+        "bytes": 1005688,
+        "sha256": "b25f064864773781fbe94c4f7a724a638e333c301ace04af6383fac37f1d7786"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\qa3d_turnaround.png",
+        "bytes": 632224,
+        "sha256": "7c379f82cd8c22c11addd6c3ff932c76beb6ca46ffbb82095d646def27968cda"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\validation_glb.json",
+        "bytes": 5426,
+        "sha256": "16a745edc9e4896e28b8cfbeaeede94d448a439a8351cb60e9239820c01e58de"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\validation_vrm.json",
+        "bytes": 5668,
+        "sha256": "a905e5112b479b6973958dbe9791173f15890dd15201c32b7ae8e4d1211f791a"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07\\validation_vrm_schema.txt",
+        "bytes": 27,
+        "sha256": "70f7ff2f4b4dfc149b06e7a3b82e3685de4b4a669ecb705fdc7606a885a4429b"
+      },
+      {
+        "path": "D:\\my-vtuber\\vtuber-3d\\qa\\cycles\\soul07.log",
+        "bytes": 10368,
+        "sha256": "4af51c3fd7741609d89d01e556f19e43d48b20b0eb559a4b417c4be812c27541"
+      }
+    ]
+  }
+}

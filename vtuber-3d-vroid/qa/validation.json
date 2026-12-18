@@ -1,0 +1,38 @@
+{
+  "azure_magus_vroid.glb": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "triangles": 142764
+  },
+  "azure_magus_vroid.vrm": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 5,
+    "triangles": 142764,
+    "vrmSchemaErrors": 0,
+    "vrmSchemaIssues": [],
+    "humanoid": 54,
+    "native": 56,
+    "presets": 14,
+    "springChains": 5
+  },
+  "azure_magus_vroid_navy.glb": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "triangles": 142764
+  },
+  "azure_magus_vroid_navy.vrm": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 5,
+    "triangles": 142764,
+    "vrmSchemaErrors": 0,
+    "vrmSchemaIssues": [],
+    "humanoid": 54,
+    "native": 56,
+    "presets": 14,
+    "springChains": 5
+  }
+}

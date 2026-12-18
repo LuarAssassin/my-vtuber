@@ -1,0 +1,24 @@
+{
+  "request_id": "6215e25c-a2dd-9d97-b50b-56d0667cb4f6",
+  "model": "Tripo/Tripo-H3.1",
+  "output": {
+    "task_id": "e9a5e759-23f0-48bc-9b7e-94db3e9c0a56",
+    "task_status": "SUCCEEDED",
+    "submit_time": "2026-12-14 14:26:33.601",
+    "scheduled_time": "2026-12-14 14:26:33.652",
+    "end_time": "2026-12-14 14:29:26.951",
+    "results": [
+      {
+        "pbr_model_url": "https://openapi.cdn.tripo3d.com/tcli_809fff6beef64d2596f94523cdda86ea/20261214/0dcc0dd9-d4fd-4357-9fc1-f0b768a12ca4/tripo_pbr_model_0dcc0dd9-d4fd-4357-9fc1-f0b768a12ca4.glb?auth_key=1797236966-jyxszcdm-0-d708221ddd889418a4cb2454f97a1635",
+        "rendered_image_url": "https://openapi.cdn.tripo3d.com/tcli_809fff6beef64d2596f94523cdda86ea/20261214/0dcc0dd9-d4fd-4357-9fc1-f0b768a12ca4/legacy_mesh.webp?auth_key=1797236966-mwgtxdjx-0-e9680efb383405c90eb0bbad3fd5fa5e",
+        "model_url": "https://openapi.cdn.tripo3d.com/tcli_809fff6beef64d2596f94523cdda86ea/20261214/0dcc0dd9-d4fd-4357-9fc1-f0b768a12ca4/tripo_pbr_model_0dcc0dd9-d4fd-4357-9fc1-f0b768a12ca4.glb?auth_key=1797236966-yvkifsay-0-d380383a238b5e259bcd8b64b9508382"
+      }
+    ]
+  },
+  "usage": {
+    "3d_task_type": "multi-image-to-3d",
+    "credits_consumed": 60,
+    "geometry_quality": 20,
+    "texture_quality": 20
+  }
+}
