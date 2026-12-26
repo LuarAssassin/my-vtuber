@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <base href="../../qa/atelier/">
+  <title>看片页 · 组件检查</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="player.js"></script>
+  <style>
+    main { width: min(52rem, 90%); margin: 3rem auto }
+    section { border-top: 1px solid var(--rule); padding: 1.5rem 0 }
+    h1 { margin: 0 }
+    p { color: var(--muted) }
+    .specimen { max-width: 27rem }
+    .specimen.reel { max-width: 34rem }
+  </style>
+</head>
+<body>
+<main>
+  <h1>星盘 · 看片页</h1>
+  <p>给在电脑上检查人物表情和动作的创作者。首屏先看表演，手机可切片，完全离线可用。所有样片由工作室导出，均为无声。本页不打开设备，不推流。</p>
+  <p>画面优先，控制栏放在画外。原片完整居中，不裁手指和发梢。同角度比较可用方向键。按下播放后才动，切片或退到后台会暂停。</p>
+  <section>
+    <h2>基础规格</h2>
+    <p>player.css 使用系统中文字体和衬线标题，沿用工作室深蓝，金色标出当前选项。小字 13、正文 16、指针目标至少 44 像素，Tab 检查高亮。只使用浏览器视频和原生滑块。无需第三方组件库。</p>
+    <p class="links"><a href="cover.png">方形封面</a><a href="actions.png">动作一览</a><a href="compare.mp4">新旧版同一段模拟面捕</a></p>
+  </section>
+  <section>
+    <h2>片单</h2>
+    <p>player.js 的 FilmList。切换横竖画幅、透明底与静态比较，可用键盘逐项选择。</p>
+    <div class="specimen"><film-list for="demo"></film-list></div>
+  </section>
+  <section>
+    <h2>画面、进度和对照滑块</h2>
+    <p>player.js 的 FilmViewer。实际播放，拖动进度，透明底换色，全屏、还原和揭示对照。选片后控制当前实例。</p>
+    <div class="specimen reel"><film-viewer id="demo"></film-viewer></div>
+  </section>
+</main>
+</body>
+</html>

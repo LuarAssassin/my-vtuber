@@ -1,0 +1,90 @@
+{
+  "videos": {
+    "showcase.mp4": {
+      "size": [
+        1080,
+        1080
+      ],
+      "codec": "h264",
+      "frames": 432,
+      "meanFPS": 30.0,
+      "maxGapMs": 33.33
+    },
+    "star.mp4": {
+      "size": [
+        720,
+        1280
+      ],
+      "codec": "h264",
+      "frames": 114,
+      "meanFPS": 30.0,
+      "maxGapMs": 33.33
+    },
+    "motion.mp4": {
+      "size": [
+        800,
+        800
+      ],
+      "codec": "h264",
+      "frames": 156,
+      "meanFPS": 30.0,
+      "maxGapMs": 33.33
+    },
+    "compare.mp4": {
+      "size": [
+        1600,
+        800
+      ],
+      "codec": "h264",
+      "frames": 156,
+      "meanFPS": 30.0,
+      "maxGapMs": 33.33
+    },
+    "star-alpha.webm": {
+      "size": [
+        720,
+        720
+      ],
+      "codec": "vp9",
+      "frames": 225,
+      "meanFPS": 60.02,
+      "maxGapMs": 20.0,
+      "cornerMax": 0,
+      "centerMin": 255,
+      "goldMax": 181
+    },
+    "star-cutout.webm": {
+      "size": [
+        1080,
+        1080
+      ],
+      "codec": "vp9",
+      "frames": 114,
+      "meanFPS": 30.0,
+      "maxGapMs": 34.0,
+      "cornerMax": 1,
+      "centerMin": 254,
+      "goldMax": 175
+    }
+  },
+  "models": {
+    "azure_magus_vroid.glb": {
+      "bytes": 11897236,
+      "sha256": "b1ff280584098ea2fa2c9b59c99e9f183afa45da0608ba53f1940818fc584bb9"
+    },
+    "azure_magus_vroid.vrm": {
+      "bytes": 11915952,
+      "sha256": "cd5f1c26b78837a2e99ee2c89c1a66e83be17a7e0e2bd759b315e6dc518bc456"
+    },
+    "azure_magus_vroid_navy.vrm": {
+      "bytes": 11824380,
+      "sha256": "12c08dc9466cee6e197f6390da16ffba3de15a4f9e6a512770140cc3002e93d5"
+    }
+  },
+  "handClearance": {
+    "hold": 0.0715,
+    "left": 0.0133,
+    "right": 0.0159
+  },
+  "matchingPoseSamples": 156
+}

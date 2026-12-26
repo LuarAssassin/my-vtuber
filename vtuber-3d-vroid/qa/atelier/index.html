@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星盘 · Azure Magus</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="player.js"></script>
+  <style>
+    main {
+      --picture:min(46rem,max(28rem,calc(100svh - 9rem)));
+      --gutter:clamp(2.5rem,5vw,5.75rem);
+      display:grid; grid-template-columns:minmax(0,var(--picture)) minmax(21.5rem,25rem);
+      gap:var(--gutter); align-items:center; justify-content:center;
+      min-height:100svh; padding:2rem max(4vw,1rem);
+    }
+    .info { display:grid; gap:1.45rem }
+    .heading { display:flex; align-items:center; gap:.9rem; color:var(--gold); font-size:var(--small); letter-spacing:.23em }
+    .heading svg { width:2rem; height:2rem }
+    .heading::after { content:""; height:1px; background:var(--rule); flex:1 }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.14;
+      font-size:clamp(2.5rem,4.5vw,4rem); letter-spacing:-.043em; margin:.55rem 0 .35rem }
+    h1 i { color:var(--gold); font-weight:400 }
+    .edition { color:var(--muted); font-size:.875rem; letter-spacing:.045em }
+    footer { display:flex; flex-direction:column; gap:.3rem }
+    .live { display:flex; align-items:center; flex-wrap:wrap; gap:0 1rem; justify-content:space-between }
+    .live a { display:inline-flex; align-items:center; padding:0 1.2rem; min-height:var(--touch);
+      background:var(--gold); color:var(--bg); border-radius:var(--corner);
+      text-decoration:none; font-weight:600; gap:1.5rem }
+    .live a:hover { background:var(--ink) }
+    .live span { color:var(--muted); font-size:var(--small); margin:.5rem 0 }
+    @media(min-width:56.01rem) and (max-height:48rem) {
+      main { padding-block:1rem }
+      .info { gap:.82rem }
+    }
+    @media(max-width:56rem){
+      main { grid-template-columns:minmax(0,36rem); gap:1rem; padding-block:1.3rem }
+      .info { display:contents }
+      header { grid-row:1 }
+      h1 { margin:.15rem 0 }
+      .heading svg { width:1.55rem; height:1.55rem }
+      .edition { font-size:var(--small) }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <film-viewer id="player">
+      <video controls playsinline poster="cover.png" src="showcase.mp4" preload="metadata" style="width:100%" muted></video>
+    </film-viewer>
+    <div class="info">
+      <header>
+        <div class="heading">
+          <svg viewBox="-25 -25 50 50" aria-hidden="true">
+            <circle r="16" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path fill="currentColor" d="M0-25 5-5 25 0 5 5 0 25-5 5-25 0-5-5Z"/>
+            <circle r="5" fill="#6ac2fb" stroke="#0b101d" stroke-width="2"/>
+          </svg>
+          星盘 · 人物影集
+        </div>
+        <h1>Azure <i>Magus</i></h1>
+        <p class="edition">实时 3D 角色 · 深蓝与象牙白 · 无声演示</p>
+      </header>
+      <film-list for="player">
+        <p class="links">
+          <a href="star.mp4">掌心送星</a><a href="compare.mp4">模拟面捕</a>
+          <a href="star-cutout.webm">透明叠加</a><a href="comparison.png">造型对照</a>
+        </p>
+      </film-list>
+      <footer>
+        <div class="live">
+          <a href="http://127.0.0.1:5178/?cam=portrait&amp;action=cast&amp;follow=1" target="_blank" rel="noopener">
+            进入工作室
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+          </a>
+          <span>本机启动后可用 · 按 T 送星</span>
+        </div>
+        <nav class="links" aria-label="高清图片">
+          <a href="portrait.png">近景肖像</a><a href="vertical-cover.png">竖屏封面</a>
+          <a href="actions.png">动作一览</a><a href="turns.png">造型角度</a><a href="details.png">配饰细节</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

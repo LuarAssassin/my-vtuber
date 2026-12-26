@@ -1,0 +1,583 @@
+{
+  "blender": "5.3.0",
+  "project": {
+    "restResidual": 5.960463766996327e-08,
+    "bones": 106,
+    "shapes": [
+      "Fcl_ALL_Neutral",
+      "Fcl_ALL_Angry",
+      "Fcl_ALL_Fun",
+      "Fcl_ALL_Joy",
+      "Fcl_ALL_Sorrow",
+      "Fcl_ALL_Surprised",
+      "Fcl_BRW_Angry",
+      "Fcl_BRW_Fun",
+      "Fcl_BRW_Joy",
+      "Fcl_BRW_Sorrow",
+      "Fcl_BRW_Surprised",
+      "Fcl_EYE_Natural",
+      "Fcl_EYE_Angry",
+      "Fcl_EYE_Close",
+      "Fcl_EYE_Close_R",
+      "Fcl_EYE_Close_L",
+      "Fcl_Eye_Fun",
+      "Fcl_EYE_Joy",
+      "Fcl_EYE_Joy_R",
+      "Fcl_EYE_Joy_L",
+      "Fcl_EYE_Sorrow",
+      "Fcl_EYE_Surprised",
+      "Fcl_EYE_Spread",
+      "Fcl_EYE_Iris_Hide",
+      "Fcl_EYE_Highlight_Hide",
+      "Fcl_EYE_Extra",
+      "Fcl_MTH_Up",
+      "Fcl_MTH_Down",
+      "Fcl_MTH_Angry",
+      "Fcl_MTH_Neutral",
+      "Fcl_MTH_Fun",
+      "Fcl_MTH_Joy",
+      "Fcl_MTH_Sorrow",
+      "Fcl_MTH_Surprised",
+      "Fcl_MTH_SkinFung",
+      "Fcl_MTH_SkinFung_R",
+      "Fcl_MTH_SkinFung_L",
+      "Fcl_MTH_A",
+      "Fcl_MTH_I",
+      "Fcl_MTH_U",
+      "Fcl_MTH_E",
+      "Fcl_MTH_O",
+      "Fcl_HA_Hide",
+      "Fcl_HA_Fung1",
+      "Fcl_HA_Fung1_Low",
+      "Fcl_HA_Fung1_Up",
+      "Fcl_HA_Fung2",
+      "Fcl_HA_Fung2_Low",
+      "Fcl_HA_Fung2_Up",
+      "Fcl_HA_Fung3",
+      "Fcl_HA_Fung3_Up",
+      "Fcl_HA_Fung3_Low",
+      "Fcl_HA_Short",
+      "Fcl_HA_Short_Up",
+      "Fcl_HA_Short_Low",
+      "EyeExtra_On"
+    ],
+    "meshes": {
+      "Face": {
+        "vertices": 4182,
+        "polygons": 7208,
+        "triangles": 7208,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Body": {
+        "vertices": 7950,
+        "polygons": 12910,
+        "triangles": 12958,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Compass_Clasp": {
+        "vertices": 1760,
+        "polygons": 3444,
+        "triangles": 3444,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0,
+        "solids": 22,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Compass_Brooch": {
+        "vertices": 1140,
+        "polygons": 2220,
+        "triangles": 2220,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0,
+        "solids": 20,
+        "boundary": 0,
+        "nonmanifold": 0
+      },
+      "Atelier_Ivory": {
+        "vertices": 11135,
+        "polygons": 10752,
+        "triangles": 21504,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Midnight": {
+        "vertices": 2645,
+        "polygons": 2280,
+        "triangles": 4560,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Serge": {
+        "vertices": 4579,
+        "polygons": 4320,
+        "triangles": 8640,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Hem": {
+        "vertices": 1163,
+        "polygons": 804,
+        "triangles": 1608,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Cuff": {
+        "vertices": 1066,
+        "polygons": 960,
+        "triangles": 1920,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Silver": {
+        "vertices": 320,
+        "polygons": 252,
+        "triangles": 504,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Collar": {
+        "vertices": 2970,
+        "polygons": 2808,
+        "triangles": 5616,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Cravat": {
+        "vertices": 3260,
+        "polygons": 2856,
+        "triangles": 5712,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Crown": {
+        "vertices": 2412,
+        "polygons": 2276,
+        "triangles": 4552,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Silk": {
+        "vertices": 26886,
+        "polygons": 23550,
+        "triangles": 47100,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Atelier_Under": {
+        "vertices": 8186,
+        "polygons": 7216,
+        "triangles": 14432,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Atelier_Braid": {
+        "vertices": 6798,
+        "polygons": 6120,
+        "triangles": 12240,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Fringe": {
+        "vertices": 10621,
+        "polygons": 9394,
+        "triangles": 18788,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Starlight": {
+        "vertices": 517,
+        "polygons": 460,
+        "triangles": 920,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Bandeau": {
+        "vertices": 2620,
+        "polygons": 2360,
+        "triangles": 4720,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Rib": {
+        "vertices": 2026,
+        "polygons": 1840,
+        "triangles": 3680,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_RibbonEdge": {
+        "vertices": 648,
+        "polygons": 416,
+        "triangles": 832,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Neck": {
+        "vertices": 1089,
+        "polygons": 1024,
+        "triangles": 2048,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Trim": {
+        "vertices": 957,
+        "polygons": 896,
+        "triangles": 1792,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_BlouseShade": {
+        "vertices": 328,
+        "polygons": 240,
+        "triangles": 480,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Clavicle": {
+        "vertices": 266,
+        "polygons": 216,
+        "triangles": 432,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Tie": {
+        "vertices": 2850,
+        "polygons": 2632,
+        "triangles": 5264,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Velvet": {
+        "vertices": 629,
+        "polygons": 576,
+        "triangles": 1152,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      }
+    },
+    "images": 27,
+    "allPacked": true,
+    "triangles": 194326
+  },
+  "orthographicSeconds": {
+    "hero": 1.583,
+    "front": 1.038,
+    "back": 1.07,
+    "left": 1.034,
+    "right": 1.037,
+    "top": 1.02
+  },
+  "glb": {
+    "restResidual": 5.960463766996327e-08,
+    "bones": 106,
+    "shapes": [
+      "Fcl_ALL_Neutral",
+      "Fcl_ALL_Angry",
+      "Fcl_ALL_Fun",
+      "Fcl_ALL_Joy",
+      "Fcl_ALL_Sorrow",
+      "Fcl_ALL_Surprised",
+      "Fcl_BRW_Angry",
+      "Fcl_BRW_Fun",
+      "Fcl_BRW_Joy",
+      "Fcl_BRW_Sorrow",
+      "Fcl_BRW_Surprised",
+      "Fcl_EYE_Natural",
+      "Fcl_EYE_Angry",
+      "Fcl_EYE_Close",
+      "Fcl_EYE_Close_R",
+      "Fcl_EYE_Close_L",
+      "Fcl_Eye_Fun",
+      "Fcl_EYE_Joy",
+      "Fcl_EYE_Joy_R",
+      "Fcl_EYE_Joy_L",
+      "Fcl_EYE_Sorrow",
+      "Fcl_EYE_Surprised",
+      "Fcl_EYE_Spread",
+      "Fcl_EYE_Iris_Hide",
+      "Fcl_EYE_Highlight_Hide",
+      "Fcl_EYE_Extra",
+      "Fcl_MTH_Up",
+      "Fcl_MTH_Down",
+      "Fcl_MTH_Angry",
+      "Fcl_MTH_Neutral",
+      "Fcl_MTH_Fun",
+      "Fcl_MTH_Joy",
+      "Fcl_MTH_Sorrow",
+      "Fcl_MTH_Surprised",
+      "Fcl_MTH_SkinFung",
+      "Fcl_MTH_SkinFung_R",
+      "Fcl_MTH_SkinFung_L",
+      "Fcl_MTH_A",
+      "Fcl_MTH_I",
+      "Fcl_MTH_U",
+      "Fcl_MTH_E",
+      "Fcl_MTH_O",
+      "Fcl_HA_Hide",
+      "Fcl_HA_Fung1",
+      "Fcl_HA_Fung1_Low",
+      "Fcl_HA_Fung1_Up",
+      "Fcl_HA_Fung2",
+      "Fcl_HA_Fung2_Low",
+      "Fcl_HA_Fung2_Up",
+      "Fcl_HA_Fung3",
+      "Fcl_HA_Fung3_Up",
+      "Fcl_HA_Fung3_Low",
+      "Fcl_HA_Short",
+      "Fcl_HA_Short_Up",
+      "Fcl_HA_Short_Low",
+      "EyeExtra_On"
+    ],
+    "meshes": {
+      "Atelier_Bandeau": {
+        "vertices": 2620,
+        "polygons": 4720,
+        "triangles": 4720,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_BlouseShade": {
+        "vertices": 328,
+        "polygons": 480,
+        "triangles": 480,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Braid": {
+        "vertices": 6798,
+        "polygons": 12240,
+        "triangles": 12240,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Clavicle": {
+        "vertices": 266,
+        "polygons": 432,
+        "triangles": 432,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Collar": {
+        "vertices": 2970,
+        "polygons": 5616,
+        "triangles": 5616,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Cravat": {
+        "vertices": 3260,
+        "polygons": 5712,
+        "triangles": 5712,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Crown": {
+        "vertices": 2412,
+        "polygons": 4552,
+        "triangles": 4552,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Cuff": {
+        "vertices": 1066,
+        "polygons": 1920,
+        "triangles": 1920,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Fringe": {
+        "vertices": 10621,
+        "polygons": 18788,
+        "triangles": 18788,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Hem": {
+        "vertices": 1163,
+        "polygons": 1608,
+        "triangles": 1608,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Ivory": {
+        "vertices": 11135,
+        "polygons": 21504,
+        "triangles": 21504,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Midnight": {
+        "vertices": 2645,
+        "polygons": 4560,
+        "triangles": 4560,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Neck": {
+        "vertices": 1089,
+        "polygons": 2048,
+        "triangles": 2048,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Rib": {
+        "vertices": 2026,
+        "polygons": 3680,
+        "triangles": 3680,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_RibbonEdge": {
+        "vertices": 648,
+        "polygons": 832,
+        "triangles": 832,
+        "contact": false,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Serge": {
+        "vertices": 4579,
+        "polygons": 8640,
+        "triangles": 8640,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Silk": {
+        "vertices": 26886,
+        "polygons": 47100,
+        "triangles": 47100,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Atelier_Silver": {
+        "vertices": 320,
+        "polygons": 504,
+        "triangles": 504,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Atelier_Starlight": {
+        "vertices": 517,
+        "polygons": 920,
+        "triangles": 920,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Tie": {
+        "vertices": 2850,
+        "polygons": 5264,
+        "triangles": 5264,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Trim": {
+        "vertices": 957,
+        "polygons": 1792,
+        "triangles": 1792,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Atelier_Under": {
+        "vertices": 8186,
+        "polygons": 14432,
+        "triangles": 14432,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Atelier_Velvet": {
+        "vertices": 629,
+        "polygons": 1152,
+        "triangles": 1152,
+        "contact": true,
+        "maxInfluences": 2,
+        "zeroArea": 0
+      },
+      "Body": {
+        "vertices": 8002,
+        "polygons": 12958,
+        "triangles": 12958,
+        "contact": true,
+        "maxInfluences": 4,
+        "zeroArea": 0
+      },
+      "Compass_Brooch": {
+        "vertices": 2217,
+        "polygons": 2220,
+        "triangles": 2220,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Compass_Clasp": {
+        "vertices": 2897,
+        "polygons": 3444,
+        "triangles": 3444,
+        "contact": false,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      },
+      "Face": {
+        "vertices": 4183,
+        "polygons": 7208,
+        "triangles": 7208,
+        "contact": true,
+        "maxInfluences": 1,
+        "zeroArea": 0
+      }
+    },
+    "images": 25,
+    "allPacked": true,
+    "triangles": 194326
+  }
+}
