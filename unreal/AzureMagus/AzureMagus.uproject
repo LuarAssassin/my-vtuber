@@ -1,0 +1,15 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Film & Video",
+    "Description": "Azure Magus VTuber animation and staging",
+    "Plugins": [
+        { "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "AllToolsets", "Enabled": false },
+        { "Name": "AndroidFileServer", "Enabled": false },
+        { "Name": "EditorToolset", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "AnimationAssistantToolset", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "AnimBlueprintToolset", "Enabled": true, "TargetAllowList": ["Editor"] },
+        { "Name": "MovieRenderPipelineToolset", "Enabled": true, "TargetAllowList": ["Editor"] }
+    ]
+}
