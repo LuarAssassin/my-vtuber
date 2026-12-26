@@ -12,11 +12,15 @@ import { MANSION_LIGHT, SHARED_AMBIENT_TINT } from './engine/celShader';
 import { AudioLipSync } from './tracking/audioLipSync';
 import { LocalFaceTracker } from './tracking/faceTracker';
 import { StudioRecorder } from './recording/recorder';
+import { ACTION_META } from './engine/actionLibrary';
+import { StarGift } from './engine/starGift';
+import { blendFrame, fixedFrame, gestureFrame, turntableYaw } from './engine/actionCamera';
 
-type CameraPreset = 'bust' | 'face' | 'full' | 'threeQuarter' | 'side' | 'back';
+type CameraPreset = 'portrait' | 'bust' | 'face' | 'full' | 'threeQuarter' | 'side' | 'back';
 type BgMode = 'studio3d' | 'studio3d_loop' | 'lightStudio' | 'transparent' | 'green';
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number]; fov: number }> = {
+  portrait:     { pos: [.312, 1.472, 1.646], target: [0, 1.335, .028], fov: 20.55 },
   bust:         { pos: [0.00, 1.335, 1.31], target: [0.00, 1.292, 0.00], fov: 33 },
   face:         { pos: [0.00, 1.43, 0.80], target: [0.00, 1.43, 0.00], fov: 32 },
   full:         { pos: [0.00, 0.82, 2.86], target: [0.00, 0.81, 0.00], fov: 35 },
@@ -45,6 +49,7 @@ declare global {
 
 async function bootstrap() {
   const params = new URLSearchParams(window.location.search);
+  const atelier = params.has('edition') ? params.get('edition')==='atelier' : params.get('look')!=='classic';
   const obsMode = params.get('obs') === '1';
   if (obsMode) {
     document.documentElement.classList.add('obs-mode');
@@ -92,6 +97,12 @@ async function bootstrap() {
 
   // Subtle ambient + directional fallback (our custom cel shader handles lighting analytically)
   scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+  // Standard PBR on the clasp needs actual lights. The cel materials keep their own ramps.
+  const softbox = new THREE.DirectionalLight(0xfff0dc, 2.3);
+  softbox.position.set(2, 3, 4);
+  const edge = new THREE.DirectionalLight(0x99ccff, 1.65);
+  edge.position.set(-3, 1, 1);
+  scene.add(softbox, edge);
 
   let avatar: AvatarController | null = null;
   let currentBg: BgMode = (params.get('bg') as BgMode) || (obsMode ? 'transparent' : 'studio3d');
@@ -117,7 +128,43 @@ async function bootstrap() {
     camera.updateProjectionMatrix();
   }
 
+  let framing:CameraPreset=atelier && !obsMode?'portrait':'bust';
+  const composition=fixedFrame();
+  let outgoingFrame:ReturnType<typeof fixedFrame>|undefined;
+  let trackGestures=false;
+  function resetComposition() {
+    outgoingFrame=undefined;
+    Object.assign(composition,fixedFrame());
+    camera.zoom=1;
+    camera.clearViewOffset();
+  }
+  function composeGesture(dt:number) {
+    if(!avatar)return;
+    const act=avatar.getAction();
+    const target=trackGestures?gestureFrame(framing,camera.aspect,act,
+        avatar.getActionTime(),ACTION_META[act].duration):fixedFrame();
+    const blend=avatar.getGestureBlend();
+    if(trackGestures && blend<1) {
+      if(!outgoingFrame || !blend)outgoingFrame={...composition};
+      for(const key of ['x','y','scale'] as const){
+        target[key]=THREE.MathUtils.lerp(outgoingFrame[key],target[key],blend);
+      }
+    }else outgoingFrame=undefined;
+    blendFrame(composition,target,dt);
+    const {x,y,scale}=composition;
+    if(scale===1 && !x && !y) {
+      if(camera.view?.enabled)resetComposition();
+      return;
+    }
+    camera.zoom=1/scale;
+    camera.setViewOffset(camera.aspect,1,x/scale,y/scale,camera.aspect,1);
+  }
   function applyCameraPreset(preset: CameraPreset) {
+    if(!Object.hasOwn(CAMERA_PRESETS,preset))preset=atelier?'portrait':'bust';
+    framing=preset;
+    trackGestures=atelier && params.get('reframe')!=='0';
+    resetComposition();
+    avatar?.setPortraitFraming(preset==='portrait');
     const cfg = CAMERA_PRESETS[preset] ?? CAMERA_PRESETS.bust;
     camera.fov = cfg.fov;
     camera.position.set(...cfg.pos);
@@ -163,22 +210,50 @@ async function bootstrap() {
   window.addEventListener('resize', resize);
   resize();
   applyBackground(currentBg);
-  applyCameraPreset((params.get('cam') as CameraPreset) || 'bust');
+  applyCameraPreset((params.get('cam') as CameraPreset) || framing);
 
+  const folder = atelier ? 'atelier/' : '';
   const textures=await Promise.all(['Ivory','Winter','Tie','TieWinter'].map(async name=>{
-    const tex=await new THREE.TextureLoader().loadAsync('/textures/'+name+'.png');
+    const tex=await new THREE.TextureLoader().loadAsync('/textures/'+folder+name+'.png');
     tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;return tex;
   }));
   const gltfLoader = new GLTFLoader();
-  const gltf = await gltfLoader.loadAsync('/model/azure_magus_vroid.glb');
+  const [gltf, pin] = await Promise.all([
+    gltfLoader.loadAsync('/model/'+folder+'azure_magus_vroid.glb'),
+    atelier ? null : gltfLoader.loadAsync('/model/astrolabe.glb').catch(err => {
+      console.warn('Hair clasp unavailable', err);
+      return null;
+    }),
+  ]);
 
-  avatar = new AvatarController(gltf.scene, textures);
+  avatar = new AvatarController(gltf.scene, textures, atelier);
+  avatar.setPortraitFraming(framing==='portrait');
+  controls.addEventListener('start',()=>{
+    trackGestures=false;
+    avatar?.setPortraitFraming(false);
+  });
   scene.add(avatar.root);
+  const gift=avatar.starlight && params.get('gift')!=='0'
+      ? new StarGift(avatar.root,avatar.starlight) : null;
+  if(gift)scene.add(gift.root);
+  if(gift)document.querySelector<HTMLButtonElement>('[data-action="cast"]')!.textContent='T · 送星';
+  if (pin) avatar.attachClasp(pin.scene);
+  const portraitChk = document.querySelector<HTMLInputElement>('#portraitChk')!;
+  if(atelier && portraitChk.nextElementSibling)portraitChk.nextElementSibling.textContent='直播光影 · 晶瞳与发丝反光';
+  portraitChk.checked = params.get('look') !== 'classic';
+  avatar.setPortrait(portraitChk.checked);
+  portraitChk.addEventListener('change', () => avatar?.setPortrait(portraitChk.checked));
 
-  const initialOutfit: OutfitName = params.get('outfit') === 'navy' ? 'navy' : 'ivory';
+  const initialOutfit: OutfitName = (params.get('outfit') ?? (atelier?'navy':'ivory')) === 'navy' ? 'navy' : 'ivory';
   avatar.setOutfit(initialOutfit);
   updateOutfitButtons(initialOutfit);
 
+  // Include the transparent glow and the faceted metal in shader compilation.
+  if(gift){
+    gift.update(1.28,camera);
+    await renderer.compileAsync(scene,camera);
+    gift.update(0,camera);
+  }
   statusText.textContent = `VRoid 3D Ready · ${avatar.boneCount} VRM Bones`;
 
   // Wire UI Controls
@@ -203,7 +278,7 @@ async function bootstrap() {
   const initialAction = (params.get('action') as ActionName) || 'idle';
   if (initialAction !== 'idle') {
     avatar.setAction(initialAction);
-    updateActionButtons(initialAction);
+    updateActionButtons(avatar.getAction());
   }
 
   document.querySelectorAll<HTMLButtonElement>('.camBtn').forEach((btn) => {
@@ -255,6 +330,29 @@ async function bootstrap() {
     avatar?.setTrackingPose(pose);
   });
   const startCamBtn = document.getElementById('startCamBtn') as HTMLButtonElement;
+  const calibrateBtn = document.querySelector<HTMLButtonElement>('#calibrateBtn')!;
+  const followBtn = document.querySelector<HTMLButtonElement>('#followBtn')!;
+  let follow = params.get('follow') === '1';
+  function syncFollow() {
+    followBtn.classList.toggle('active', follow);
+    followBtn.setAttribute('aria-pressed', String(follow));
+    followBtn.textContent = follow ? '停止鼠标跟随' : '鼠标跟随';
+    if (!follow) avatar?.lookAtPointer(0, 0);
+  }
+  syncFollow();
+  followBtn.addEventListener('click', () => { follow = !follow; syncFollow(); });
+  canvas.addEventListener('pointermove', ev => {
+    if (!follow || ev.buttons || tracker.active) return;
+    const r = canvas.getBoundingClientRect();
+    avatar?.lookAtPointer(2 * (ev.clientX - r.left) / r.width - 1, 1 - 2 * (ev.clientY - r.top) / r.height);
+  });
+  canvas.addEventListener('pointerleave', () => avatar?.lookAtPointer(0, 0));
+  let resetCalibration = 0;
+  calibrateBtn.addEventListener('click', () => {
+    calibrateBtn.textContent = tracker.calibrate() ? '已校准' : '正视镜头后重试';
+    window.clearTimeout(resetCalibration);
+    resetCalibration = window.setTimeout(() => { calibrateBtn.textContent = '正脸校准'; }, 1900);
+  });
 
   const updatePrivacyVisibility = () => {
     camVideo.style.display = privacyChk.checked ? 'none' : 'block';
@@ -263,18 +361,30 @@ async function bootstrap() {
   privacyChk.addEventListener('change', updatePrivacyVisibility);
   updatePrivacyVisibility();
 
+  function resetCameraUI(message: string) {
+    avatar?.setTrackingEnabled(false);
+    calibrateBtn.disabled = true;
+    calibrateBtn.textContent = '正脸校准';
+    followBtn.disabled = false;
+    camPreviewWrap.classList.add('hidden');
+    startCamBtn.textContent = message;
+    startCamBtn.classList.remove('active');
+  }
+  tracker.onDisconnect = () => resetCameraUI('摄像头已断开，重试');
   startCamBtn.addEventListener('click', async () => {
     if (tracker.active) {
       tracker.stop();
-      avatar?.setTrackingEnabled(false);
-      camPreviewWrap.classList.add('hidden');
-      startCamBtn.textContent = '开启本地面捕';
-      startCamBtn.classList.remove('active');
+      resetCameraUI('开启本地面捕');
       return;
     }
     try {
+      startCamBtn.disabled = true;
       startCamBtn.textContent = '启动面捕中...';
       await tracker.start();
+      follow = false;
+      syncFollow();
+      followBtn.disabled = true;
+      calibrateBtn.disabled = false;
       avatar?.setTrackingEnabled(true);
       camPreviewWrap.classList.remove('hidden');
       startCamBtn.textContent = '停止本地面捕';
@@ -282,6 +392,8 @@ async function bootstrap() {
     } catch (err) {
       console.error(err);
       startCamBtn.textContent = '摄像头不可用';
+    } finally {
+      startCamBtn.disabled = false;
     }
   });
 
@@ -293,6 +405,8 @@ async function bootstrap() {
   const playRecordAudioBtn = document.getElementById('playRecordAudioBtn') as HTMLButtonElement;
   const audioStatus = document.getElementById('audioStatus') as HTMLDivElement;
   const recordBtn = document.getElementById('recordBtn') as HTMLButtonElement;
+  let preparing = false;
+  let captureId = 0;
 
   startMicBtn.addEventListener('click', async () => {
     try {
@@ -310,35 +424,61 @@ async function bootstrap() {
     if (!f) return;
     const name = lipSync.loadFile(f);
     audioStatus.textContent = `已加载配音: ${name}`;
-    playRecordAudioBtn.disabled = false;
+    playRecordAudioBtn.disabled = preparing;
   });
 
   const syncRecBtn = () => {
+    recordBtn.disabled = preparing;
+    playRecordAudioBtn.disabled = preparing || !audioFileInput.files?.length;
     recordBtn.classList.toggle('recording', recorder.isRecording);
-    recordBtn.textContent = recorder.isRecording ? '■ 停止并保存 WebM' : '● 开始 60FPS 录制';
+    recordBtn.textContent = preparing ? '准备录制…' :
+      recorder.isRecording ? '■ 停止并保存 WebM' : '● 开始 60FPS 录制';
+  };
+
+  const beginCapture = async () => {
+    if (preparing || recorder.isRecording) return false;
+    preparing = true;
+    syncRecBtn();
+    try {
+      await recorder.prepare(canvas);
+      recorder.start(canvas, lipSync.getAudioStream(), syncRecBtn);
+      captureId++;
+      return true;
+    } catch {
+      audioStatus.textContent = '无法开始录制，请检查浏览器的 WebM 录制支持';
+      return false;
+    } finally {
+      preparing = false;
+      syncRecBtn();
+    }
   };
 
   recordBtn.addEventListener('click', () => {
     if (recorder.isRecording) {
       recorder.stop();
     } else {
-      recorder.start(canvas, lipSync.getAudioStream(), syncRecBtn);
+      void beginCapture();
     }
-    syncRecBtn();
   });
 
   playRecordAudioBtn.addEventListener('click', async () => {
-    if (!recorder.isRecording) {
-      recorder.start(canvas, lipSync.getAudioStream(), syncRecBtn);
-      syncRecBtn();
+    const startedHere = !recorder.isRecording;
+    if (startedHere && !await beginCapture()) return;
+    const id = captureId;
+    try {
+      await lipSync.playLoadedFile(() => {
+        if (recorder.isRecording && id === captureId) recorder.stop();
+      });
+    } catch {
+      if (startedHere && id === captureId) recorder.stop();
+      audioStatus.textContent = '配音播放失败，请检查音频文件';
     }
-    await lipSync.playLoadedFile(() => {
-      if (recorder.isRecording) recorder.stop();
-    });
   });
 
   document.getElementById('copyObsBtn')?.addEventListener('click', () => {
-    const obsUrl = `${window.location.origin}/?obs=1&bg=transparent&outfit=${avatar?.getOutfit() ?? 'ivory'}&cam=bust`;
+    const obsUrl = `${window.location.origin}/?obs=1&bg=transparent&outfit=${avatar?.getOutfit() ?? 'ivory'}&cam=${framing}`
+      + (atelier ? '&edition=atelier' : '&edition=original')
+      + (portraitChk.checked ? '' : '&look=classic');
     navigator.clipboard?.writeText(obsUrl).catch(() => {});
     const btn = document.getElementById('copyObsBtn')!;
     btn.textContent = '已复制 OBS 链接!';
@@ -365,7 +505,8 @@ async function bootstrap() {
     y: 'bow',
   };
   window.addEventListener('keydown', (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+    if (e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches('input,select,textarea'))) return;
     const k = e.key.toLowerCase();
     if (e.key in keyExprMap) {
       const expr = keyExprMap[e.key];
@@ -392,20 +533,20 @@ async function bootstrap() {
 
   function renderOneFrame(dt: number) {
     if (avatar) {
-      avatar.setLipSync(lipSync.sample());
+      avatar.setLipSync(lipSync.sample(dt));
       avatar.update(dt);
-      if (turntableChk.checked) {
-        avatar.root.rotation.y += dt * 0.55;
-      } else {
-        avatar.root.rotation.y = THREE.MathUtils.lerp(avatar.root.rotation.y, 0, Math.min(1, dt * 8));
-      }
+      avatar.root.rotation.y = turntableYaw(avatar.root.rotation.y, turntableChk.checked, dt);
     }
     controls.update();
+    composeGesture(dt);
+    if(gift&&avatar)gift.update(avatar.getAction()==='cast'?avatar.getActionTime():0,camera);
     renderer.render(scene, camera);
   }
 
+  let replaying = false;
   function animate(now: number) {
     requestAnimationFrame(animate);
+    if (replaying) return;
     const dt = (now - lastFrame) / 1000;
     lastFrame = now;
 
@@ -421,13 +562,59 @@ async function bootstrap() {
   }
   requestAnimationFrame(animate);
 
-  if(params.has('qa')) Object.assign(window,{frame:(yaw:number,el:number,y:number,span:number,z=0)=>{
+  if(params.has('qa')) Object.assign(window,{
+    rigForQa:()=>({avatar,camera,composeGesture,resetComposition,renderOneFrame,gift}),
+    probe:(x:number,y:number)=>{
+      if(!avatar)return [];
+      const ray=new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(2*x-1,1-2*y),camera);
+      const hits=ray.intersectObject(avatar.root,true);
+      return hits.flatMap(h=>{
+        const m=h.object;
+        if(!(m instanceof THREE.SkinnedMesh)||!h.face||!m.material.name)return [];
+        const ids=[h.face.a,h.face.b,h.face.c];
+        const triangle=ids.map(i=>new THREE.Vector3().fromBufferAttribute(m.geometry.attributes.position,i));
+        const at=new THREE.Vector3().add(triangle[0]).add(triangle[1]).add(triangle[2]).multiplyScalar(1000/3);
+        return [{id:m.material.name,face:h.faceIndex,bind:at.toArray().map(n=>Math.round(n)),
+                 uv:h.uv?.toArray().map(n=>Number(n.toFixed(3))),dist:Math.round(1000*h.distance)}];
+      }).slice(0,6);
+    },
+    sampleAction:(action:ActionName,time:number)=>{
+      if(!avatar || tracker.active)return;
+      replaying=true;
+      avatar.setManualPoseOverride(null);
+      avatar.setTrackingEnabled(false);
+      avatar.setExpression('neutral');
+      avatar.resetClock();
+      avatar.setAction(action);
+      resetComposition();
+      for(let i=0;i<Math.round(time*60);i++){
+        avatar.update(1/60);
+        if(trackGestures)composeGesture(1/60);
+      }
+      renderOneFrame(0);
+    },
+    // Deterministic capture of synthetic tracking samples without acquiring devices.
+    replayPose:(pose:TrackingPose|null,dt=1/30)=>{
+      if (tracker.active || !avatar) return;
+      if (replaying !== !!pose) {
+        avatar.setTrackingEnabled(!!pose);
+        avatar.resetClock();
+      }
+      replaying = !!pose;
+      if (pose) avatar.setTrackingPose(pose);
+      else lastFrame=performance.now();
+      renderOneFrame(dt);
+    },
+    frame:(yaw:number,el:number,y:number,span:number,z=0,read=true,x=0)=>{
+    trackGestures=false;
+    resetComposition();
     const dist=span>1?4.8:1.65;
     camera.fov=360/Math.PI*Math.atan(span/(2*dist));
-    controls.target.set(0,y,z);
-    camera.position.set(dist*Math.sin(yaw)*Math.cos(el),y+dist*Math.sin(el),z+dist*Math.cos(yaw)*Math.cos(el));
+    controls.target.set(x,y,z);
+    camera.position.set(x+dist*Math.sin(yaw)*Math.cos(el),y+dist*Math.sin(el),z+dist*Math.cos(yaw)*Math.cos(el));
     camera.updateProjectionMatrix();controls.update();renderOneFrame(0);
-    return canvas.toDataURL();
+    return read?canvas.toDataURL():'';
   }});
   // Expose deterministic QA hook for Playwright visual inspection
   window.__vtuber3dStudio = {

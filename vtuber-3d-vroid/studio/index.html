@@ -30,13 +30,14 @@
           <h1>Azure Magus <span>3D</span></h1>
           <p class="subtitle">Real-Time Three.js Cel + SpringBone + VRM 1.0</p>
         </div>
-        <a id="downloadVrmBtn" href="/model/azure_magus_vroid.vrm" download="azure_magus_vroid.vrm" title="下载 VRM 1.0 模型用于 Warudo / VSeeFace">⬇ VRM</a>
+        <a id="downloadVrmBtn" href="/model/atelier/azure_magus_vroid_navy.vrm" download="atelier_azure_magus_vroid_navy.vrm" title="下载当前服装的 VRM 1.0 模型">⬇ VRM</a>
       </div>
 
       <section class="card">
         <h2>机位与服装 Camera &amp; Outfit</h2>
         <div class="btnGrid cols-3">
-          <button class="camBtn active" data-cam="bust">半身口播</button>
+          <button class="camBtn active" data-cam="portrait">星盘近景</button>
+          <button class="camBtn" data-cam="bust">半身口播</button>
           <button class="camBtn" data-cam="face">面部特写</button>
           <button class="camBtn" data-cam="full">全身展示</button>
           <button class="camBtn" data-cam="threeQuarter">3/4 视角</button>
@@ -54,6 +55,10 @@
         <label class="toggleRow">
           <input type="checkbox" id="outlineChk" checked />
           <span>日系手绘描边 (Silhouette Ink)</span>
+        </label>
+        <label class="toggleRow">
+          <input type="checkbox" id="portraitChk" checked />
+          <span>星盘造型 · 蓝晶瞳与发饰（直播预览）</span>
         </label>
       </section>
 
@@ -88,6 +93,10 @@
         <div class="row">
           <button id="startCamBtn" class="accent">开启本地面捕</button>
           <button id="startMicBtn">实时麦克风口型</button>
+        </div>
+        <div class="row mt8">
+          <button id="followBtn" aria-pressed="false">鼠标跟随</button>
+          <button id="calibrateBtn" disabled title="面向镜头，睁眼、放松嘴部后校准">正脸校准</button>
         </div>
         <label class="toggleRow mt8">
           <input type="checkbox" id="privacyChk" checked />

@@ -55,7 +55,6 @@ html, body, #app {
 html.obs-mode,
 body.obs-mode,
 body.obs-mode #app,
-body.obs-mode #stageWrap,
 body.obs-mode #stageWrap.bg-transparent {
   background: transparent !important;
 }
@@ -269,6 +268,9 @@ body.obs-mode #togglePanelBtn {
 
 .btnGrid.cols-3 {
   grid-template-columns: repeat(3, 1fr);
+}
+.camBtn[data-cam="portrait"] {
+  grid-column: 1 / -1;
 }
 
 .row {

@@ -1,90 +1,105 @@
 import * as THREE from 'three';
 
-interface SpringChain {
-  bone: THREE.Object3D;
-  restQuat: THREE.Quaternion;
-  stiffness: number;
-  damping: number;
-  inertiaScale: number;
-  breezeScale: number;
-  breezePhase: number;
-  angleX: number;
-  angleZ: number;
-  velX: number;
-  velZ: number;
-  maxAngle: number;
-}
+// All controls are local rotations, in radians. The sign of a yaw impulse
+// depends on the lock's position relative to the pivot of the head.
+const styles = {
+  Cascade: { frequency:16, damping:.82, yaw:.044, roll:.67, pitch:.49, travel:6.5, breeze:.004 },
+  Temple:  { frequency:26, damping:.81, yaw:-.034,roll:.39, pitch:.24, travel:4.8, breeze:.002 },
+  Sash:    { frequency:17, damping:.54, yaw:.128, roll:.62, pitch:.32, travel:11, breeze:.008 },
+  Curl:    { frequency:21, damping:.56, yaw:.061, roll:.14, pitch:.11, travel:8.6, breeze:.009 },
+};
+type Style = keyof typeof styles;
+type Link = {
+  bone:THREE.Object3D;
+  rest:THREE.Quaternion;
+  style:Style;
+  index:number;
+  lateral:number;
+  phase:number;
+  x:number;
+  z:number;
+  vx:number;
+  vz:number;
+};
+const clamp=THREE.MathUtils.clamp;
 
 export class SpringBoneSystem {
-  private chains: SpringChain[] = [];
-  private prevHeadYaw = 0;
-  private prevHeadPitch = 0;
-  private prevHeadRoll = 0;
-  private time = 0;
+  private links:Link[]=[];
+  private prev?:THREE.Vector3;
+  private velocity=new THREE.Vector3();
+  private time=0;
+  private readonly deltaEuler=new THREE.Euler();
+  private readonly deltaQuat=new THREE.Quaternion();
 
-  registerFromRoot(root: THREE.Object3D): void {
-    this.chains = [];
-    let idx = 0;
-    root.traverse((obj) => {
-      const cfg = obj.name.startsWith("Cascade_") ? {stiff:38,damp:8,inertia:.6,breeze:.005,maxDeg:4} : null;
-      if (!cfg) return;
-      this.chains.push({
-        bone: obj,
-        restQuat: obj.quaternion.clone(),
-        stiffness: cfg.stiff,
-        damping: cfg.damp,
-        inertiaScale: cfg.inertia,
-        breezeScale: cfg.breeze,
-        breezePhase: idx * 1.13,
-        angleX: 0,
-        angleZ: 0,
-        velX: 0,
-        velZ: 0,
-        maxAngle: THREE.MathUtils.degToRad(cfg.maxDeg),
+  registerFromRoot(root:THREE.Object3D) {
+    this.links=[];
+    root.traverse(bone=>{
+      const m=/^(Cascade|Temple|Sash|Curl)(?:_(\d|L|R))?_(\d)$/.exec(bone.name);
+      if(!m)return;
+      const style=m[1] as Style;
+      const index=Number(m[3]);
+      const lateral=!m[2]?0:m[2]==='L'?1:m[2]==='R'?-1:(Number(m[2])-2)*.5;
+      this.links.push({
+        bone,rest:bone.quaternion.clone(),style,index,lateral,
+        phase:lateral*1.43+index*.66+Object.keys(styles).indexOf(style)*.76,
+        x:0,z:0,vx:0,vz:0,
       });
-      idx++;
     });
+    this.reset();
   }
 
-  update(dt: number, headYaw: number, headPitch: number, headRoll: number): void {
-    const safeDt = Math.min(Math.max(dt, 0.001), 0.033);
-    this.time += safeDt;
-
-    const dYaw = (headYaw - this.prevHeadYaw) / safeDt;
-    const dPitch = (headPitch - this.prevHeadPitch) / safeDt;
-    const dRoll = (headRoll - this.prevHeadRoll) / safeDt;
-
-    this.prevHeadYaw = headYaw;
-    this.prevHeadPitch = headPitch;
-    this.prevHeadRoll = headRoll;
-
-    const deltaEuler = new THREE.Euler(0, 0, 0, 'XYZ');
-    const deltaQuat = new THREE.Quaternion();
-
-    for (const c of this.chains) {
-      // Target sway from gravity + head inertia + gentle idle breeze
-      const breezeZ = Math.sin(this.time * 1.65 + c.breezePhase) * c.breezeScale;
-      const breezeX = Math.cos(this.time * 1.25 + c.breezePhase * 0.7) * c.breezeScale * 0.65;
-
-      const targetZ = (-headRoll * 0.45 - dYaw * 0.025 * c.inertiaScale - dRoll * 0.03 * c.inertiaScale) + breezeZ;
-      const targetX = (-headPitch * 0.35 - dPitch * 0.025 * c.inertiaScale) + breezeX;
-
-      const accX = (targetX - c.angleX) * c.stiffness - c.velX * c.damping;
-      const accZ = (targetZ - c.angleZ) * c.stiffness - c.velZ * c.damping;
-
-      c.velX += accX * safeDt;
-      c.velZ += accZ * safeDt;
-      c.angleX = THREE.MathUtils.clamp(c.angleX + c.velX * safeDt, -c.maxAngle, c.maxAngle);
-      c.angleZ = THREE.MathUtils.clamp(c.angleZ + c.velZ * safeDt, -c.maxAngle, c.maxAngle);
-
-      deltaEuler.set(c.angleX, 0, c.angleZ);
-      deltaQuat.setFromEuler(deltaEuler);
-      c.bone.quaternion.copy(c.restQuat).multiply(deltaQuat);
+  reset() {
+    this.prev=undefined;
+    this.velocity.set(0,0,0);
+    this.time=0;
+    for(const c of this.links) {
+      c.bone.quaternion.copy(c.rest);
+      c.x=c.z=c.vx=c.vz=0;
     }
   }
 
-  get chainCount(): number {
-    return this.chains.length;
+  update(dt:number,yaw:number,pitch:number,roll:number) {
+    if(dt>.19)this.reset();
+    if(!this.prev)this.prev=new THREE.Vector3(yaw,pitch,roll);
+    // Reframing and screenshots must not inject an impulse or rewind the hair.
+    if(dt>0) {
+      const seconds=Math.min(dt,.08);
+      const blend=1-Math.exp(-seconds/.034);
+      const follow=(current:number,delta:number)=>
+        current+blend*(clamp(delta/Math.max(seconds,1/240),-3.75,3.75)-current);
+      this.velocity.set(follow(this.velocity.x,yaw-this.prev.x),
+                        follow(this.velocity.y,pitch-this.prev.y),
+                        follow(this.velocity.z,roll-this.prev.z));
+      this.time+=seconds;
+    }
+    this.prev.set(yaw,pitch,roll);
+    const {x:dy,y:dp,z:dr}=this.velocity;
+    const count=Math.ceil(clamp(dt,0,.08)*180);
+    const h=count?Math.min(dt,.08)/count:0;
+    for(const c of this.links) {
+      const s=styles[c.style];
+      const share=[.65,.39,.235,.146][c.index]??.11;
+      const omega=s.frequency*(1-.105*c.index);
+      const max=THREE.MathUtils.degToRad(s.travel)*(1-.082*c.index);
+      const wind=s.breeze*(1+c.index*.21);
+      const sign=c.style==='Curl'?-1:1;
+      const x=clamp(share*(-pitch*s.pitch-.021*dp-(c.style==='Sash'?.052:.022)*dy*c.lateral*sign)
+                    +wind*.63*Math.cos(this.time*1.31+c.phase),-max,max);
+      const z=clamp(share*(-roll*s.roll+s.yaw*dy-.033*dr)
+                    +wind*Math.sin(this.time*1.65+c.phase),-max,max);
+      for(let i=0;i<count;i++) {
+        c.vx+=h*(omega*omega*(x-c.x)-2*s.damping*omega*c.vx);
+        c.vz+=h*(omega*omega*(z-c.z)-2*s.damping*omega*c.vz);
+        c.x=clamp(c.x+h*c.vx,-max,max);
+        c.z=clamp(c.z+h*c.vz,-max,max);
+        if(Math.abs(c.x)===max)c.vx=0;
+        if(Math.abs(c.z)===max)c.vz=0;
+      }
+      this.deltaEuler.set(c.x,0,c.z);
+      c.bone.quaternion.copy(c.rest).multiply(this.deltaQuat.setFromEuler(this.deltaEuler));
+    }
   }
+
+  get chainCount() {return this.links.length;}
 }
 

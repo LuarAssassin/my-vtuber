@@ -24,7 +24,7 @@ export const ACTION_META: Record<ActionName, { label: string; key: string; durat
   think: { label: 'E · 歪头思考', key: 'e', duration: 3.8, loop: false },
   cheer: { label: 'R · 开心欢呼', key: 'r', duration: 3.2, loop: false },
   cast:  { label: 'T · 魔术施法', key: 't', duration: 3.6, loop: false },
-  bow:   { label: 'Y · 优雅致谢', key: 'y', duration: 3.2, loop: false },
+  bow:   { label: 'Y · 优雅致谢', key: 'y', duration: 2.32, loop: false },
 };
 
 function smooth(x: number): number {
@@ -37,6 +37,25 @@ function envelope(t: number, duration: number, fadeIn = 0.42, fadeOut = 0.52): n
   const a = smooth(t / fadeIn);
   const b = smooth((duration - t) / fadeOut);
   return a * b;
+}
+
+/** A hotkey can interrupt any gesture. Hold a snapshot of that pose until
+ * the next wrist trajectory has taken over, including fingers and expression. */
+export function crossfadeGesture(previous:ActionPoseOutput,next:ActionPoseOutput,age:number) {
+  const amount=smooth(age/.31);
+  if(amount<=0)return previous;
+  if(amount>=1)return next;
+  const mix=(x:number,y:number)=>THREE.MathUtils.lerp(x,y,amount);
+  const bones:ActionPoseOutput['bones']={};
+  for(const name of new Set([...Object.keys(previous.bones),...Object.keys(next.bones)])){
+    const a=previous.bones[name]??[0,0,0];
+    const b=next.bones[name]??[0,0,0];
+    bones[name]=[mix(a[0],b[0]),mix(a[1],b[1]),mix(a[2],b[2])];
+  }
+  return {bones,headYaw:mix(previous.headYaw,next.headYaw),headPitch:mix(previous.headPitch,next.headPitch),
+    headRoll:mix(previous.headRoll,next.headRoll),smileBoost:mix(previous.smileBoost,next.smileBoost),
+    sternBoost:mix(previous.sternBoost,next.sternBoost),blinkBoost:mix(previous.blinkBoost,next.blinkBoost),
+    talkABoost:mix(previous.talkABoost,next.talkABoost),rootY:mix(previous.rootY,next.rootY)};
 }
 
 /**
@@ -83,117 +102,141 @@ export function evaluateActionPose(action: ActionName, t: number, idleClock: num
     return out;
   }
 
-  const dur = ACTION_META[action].duration;
-  const env = envelope(t, dur);
-  if (env <= 1e-4) return out;
+  const dur=ACTION_META[action].duration;
+  // A 90 ms anticipation lets the gaze and lens lead the reaching hand.
+  const env=envelope(t-.09,dur-.14,.54,.64);
+  const wrist=envelope(t-.152,dur-.246,.57,.58);
+  const curl=envelope(t-.186,dur-.30,.45,.51);
+  const trailing=envelope(t-.25,dur-.36,.45,.45);
 
-  if (action === 'wave') {
-    // Graceful raised right-hand wave cleanly framed beside cheek + warm smile
-    const waveOsc = Math.sin(t * 9.0) * env;
-    add('J_Bip_C_Spine', -0.02, -0.06, -0.03, env);
-    add('J_Bip_C_Chest', -0.02, -0.05, -0.03, env);
-    add('J_Bip_R_Shoulder', 0.0, 0.04, -0.10, env);
-    add('J_Bip_R_UpperArm', -0.26, -0.32, -1.06, env);
-    add('J_Bip_R_LowerArm', -0.10, -0.35, -1.02 + 0.24 * waveOsc, env);
-    add('J_Bip_R_Hand', 0.08, -0.10, -0.12 + 0.26 * waveOsc, env);
-    for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
-      for (let i = 1; i <= 3; i++) {
-        add(`J_Bip_R_${finger}${i}`, 0, 0, -0.16, env);
-      }
+  // Local XYZ offsets fitted against wrist and fingertip positions on the
+  // bind skeleton. A short follow-through keeps the hand off the torso.
+  type Angles=[number,number,number];
+  function arm(side:'L'|'R', shoulder:Angles, upper:Angles, forearm:Angles, hand:Angles) {
+    const mirror=side==='R'?1:-1;
+    const offset=(name:string,[x,y,z]:Angles,k:number)=>
+      add('J_Bip_'+side+'_'+name,x,mirror*y,mirror*z,k);
+    offset('Shoulder',shoulder,env);
+    const raise=(side==='R' && (action==='wave'||action==='cast'))||action==='cheer';
+    if(raise){
+      // Pass the wrist just in front of the ribs on the way up and down.
+      // Interpolating directly from rest takes the hand beyond the frame.
+      // Let the hand by the brooch begin first and finish last. This gives
+      // the outward sweep room as the portrait camera changes its framing.
+      const k=action==='cast'
+        ? .81*envelope(t-.181,dur-.317,.54,.64)+.19*envelope(t-.243,dur-.423,.57,.58)
+        : .81*env+.19*wrist;
+      const bend=4*k*(1-k);
+      offset('UpperArm',upper,k*k);
+      offset('UpperArm',[-.385,.194,-.055],.59*bend);
+      offset('LowerArm',forearm,k*k);
+      offset('LowerArm',[-.041,1.261,-.064],.675*bend);
+      offset('Hand',hand,.35*wrist+.65*curl);
+    }else{
+      offset('UpperArm',upper,env);
+      offset('LowerArm',forearm,.24*env+.76*wrist);
+      offset('Hand',hand,.37*wrist+.63*curl);
     }
-    add('J_Bip_L_UpperArm', 0.06, -0.08, -0.04, env);
-    add('J_Bip_L_LowerArm', -0.08, 0.16, 0.10, env);
-    out.headYaw = 0.06 * env;
-    out.headPitch = -0.03 * env;
-    out.headRoll = 0.13 * env + 0.03 * waveOsc;
-    out.smileBoost = 0.92 * env;
-    out.rootY = 0.006 * Math.abs(Math.sin(t * 4.5)) * env;
-  } else if (action === 'think') {
-    // Serene TYPE-MOON / INFP thinker: right elbow lifted forward & folded up near cheek/chin, calm head tilt!
-    const pulse = Math.sin(t * 2.2) * env;
-    add('J_Bip_C_Spine', 0.03, 0.06, 0.03, env);
-    add('J_Bip_C_Chest', 0.03, 0.05, 0.03, env);
-    add('J_Bip_R_Shoulder', 0.02, -0.14, -0.06, env);
-    add('J_Bip_R_UpperArm', -0.24, -0.88, -0.66, env);
-    add('J_Bip_R_LowerArm', -0.18, -0.22, -1.85 + 0.04 * pulse, env);
-    add('J_Bip_R_Hand', 0.10, 0.16, -0.10, env);
-    // Relaxed curled fingers near chin
-    for (const finger of ['Middle', 'Ring', 'Little']) {
-      for (let i = 1; i <= 3; i++) {
-        add(`J_Bip_R_${finger}${i}`, 0, 0, 0.34, env);
-      }
-    }
-    // Left arm gently tucked inward near waist
-    add('J_Bip_L_UpperArm', -0.12, 0.36, 0.08, env);
-    add('J_Bip_L_LowerArm', -0.12, -0.35, 0.62, env);
-    out.headYaw = -0.10 * env;
-    out.headPitch = 0.06 * env + 0.02 * pulse;
-    out.headRoll = -0.16 * env;
-    out.smileBoost = 0.12 * env;
-  } else if (action === 'cheer') {
-    // Joyful dual-arm bounce cheer cleanly framed beside face + radiant crescent smile!
-    const bounce = Math.sin(t * 8.2);
-    const bounceUp = Math.max(0, bounce);
-    add('J_Bip_C_Spine', -0.04 - 0.025 * bounceUp, 0, 0.04 * Math.sin(t * 4.1), env);
-    add('J_Bip_C_Chest', -0.04, 0, -0.03 * Math.sin(t * 4.1), env);
-    for (const [side, s] of [['L', 1], ['R', -1]] as const) {
-      add(`J_Bip_${side}_Shoulder`, 0, 0, s * (0.12 + 0.04 * bounceUp), env);
-      add(`J_Bip_${side}_UpperArm`, -0.32, -s * 0.22, s * (1.16 + 0.12 * bounce), env);
-      add(`J_Bip_${side}_LowerArm`, -0.12, s * 0.48, s * (0.88 - 0.10 * bounce), env);
-      add(`J_Bip_${side}_Hand`, 0.06, 0, s * 0.10, env);
-      // Cute relaxed fist curl for cheer!
-      for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
-        for (let i = 1; i <= 3; i++) {
-          add(`J_Bip_${side}_${finger}${i}`, 0, 0, -s * 0.36, env);
-        }
-      }
-    }
-    out.headPitch = (-0.06 - 0.03 * bounceUp) * env;
-    out.headRoll = 0.07 * Math.sin(t * 4.1) * env;
-    out.smileBoost = 1.0 * env;
-    out.talkABoost = 0.45 * env;
-    out.rootY = 0.015 * bounceUp * env;
-  } else if (action === 'cast') {
-    // Cool TYPE-MOON mage arcane flourish: left hand poised over brooch, right hand raised forward-out casting
-    const swell = Math.sin(t * 3.1) * env;
-    add('J_Bip_C_Spine', -0.03, 0.16, -0.03, env);
-    add('J_Bip_C_Chest', -0.03, 0.16, -0.02, env);
-    // Right casting arm poised forward & gracefully elevated
-    add('J_Bip_R_Shoulder', 0.0, 0.14, -0.08, env);
-    add('J_Bip_R_UpperArm', -0.58, 0.82, -0.78 + 0.06 * swell, env);
-    add('J_Bip_R_LowerArm', -0.06, -0.42, -0.36 - 0.05 * swell, env);
-    add('J_Bip_R_Hand', -0.22, -0.18, -0.24, env);
-    for (const finger of ['Index', 'Middle', 'Ring', 'Little']) {
-      for (let i = 1; i <= 3; i++) {
-        add(`J_Bip_R_${finger}${i}`, 0, 0, -0.15, env);
-      }
-    }
-    // Left arm poised neatly over chest/brooch
-    add('J_Bip_L_Shoulder', 0, -0.10, 0.04, env);
-    add('J_Bip_L_UpperArm', -0.36, -0.58, 0.32, env);
-    add('J_Bip_L_LowerArm', -0.10, 1.48, 0.46, env);
-    add('J_Bip_L_Hand', 0.10, 0.18, -0.12, env);
-    out.headYaw = -0.22 * env;
-    out.headPitch = -0.04 * env;
-    out.headRoll = 0.07 * env;
-    out.sternBoost = 0.72 * env;
-    out.rootY = 0.006 * Math.sin(t * 2.2) * env;
-  } else if (action === 'bow') {
-    // Graceful VTuber debut / stream-ending bow with soft closed eyes & gentle smile
-    const holdEnv = envelope(t, dur, 0.72, 0.80);
-    add('J_Bip_C_Spine', 0.24, 0, 0, holdEnv);
-    add('J_Bip_C_Chest', 0.22, 0, 0, holdEnv);
-    add('J_Bip_C_Neck', 0.10, 0, 0, holdEnv);
-    for (const [side, s] of [['L', 1], ['R', -1]] as const) {
-      add(`J_Bip_${side}_Shoulder`, 0.08, -s * 0.08, -s * 0.04, holdEnv);
-      add(`J_Bip_${side}_UpperArm`, -0.24, s * 0.34, -s * 0.08, holdEnv);
-      add(`J_Bip_${side}_LowerArm`, -0.10, -s * 0.65, s * 0.14, holdEnv);
-    }
-    out.headPitch = 0.16 * holdEnv;
-    out.blinkBoost = 0.95 * holdEnv;
-    out.smileBoost = 0.48 * holdEnv;
-    out.rootY = -0.014 * holdEnv;
   }
-
+  // Values are joint angles, not a single curl repeated along a finger.
+  function fingers(side:'L'|'R', bends:Angles[], spread:number, thumb:number) {
+    const sign=side==='R'?1:-1;
+    ['Index','Middle','Ring','Little'].forEach((finger,j)=>{
+      for(let i=1;i<=3;i++){
+        const relaxed=(.085+.042*j)*(i===2?1.65:.87);
+        const splay=i===1?[.15,.036,-.058,-.171][j]*spread:0;
+        add('J_Bip_'+side+'_'+finger+i,0,sign*splay,
+            sign*(bends[j][i-1]-relaxed),curl);
+      }
+    });
+    add('J_Bip_'+side+'_Thumb1',.38*thumb,-sign*.38*thumb,sign*.36*thumb,curl);
+    add('J_Bip_'+side+'_Thumb2',0,-sign*.39*thumb,sign*.14*thumb,curl);
+    add('J_Bip_'+side+'_Thumb3',0,-sign*.28*thumb,sign*.13*thumb,curl);
+  }
+  const open:Angles[]=[[.052,.064,.04],[.036,.073,.046],[.068,.108,.056],[.12,.164,.084]];
+  const soft:Angles[]=[[.23,.32,.18],[.31,.51,.27],[.42,.63,.32],[.54,.73,.38]];
+  const fist:Angles[]=[[.79,1.06,.55],[.90,1.16,.62],[.98,1.24,.66],[1.06,1.29,.72]];
+  if(action==='wave') {
+    const swing=Math.sin(7.86*(t-.18));
+    const turn=Math.sin(7.86*t);
+    const accent=.9+.1*Math.sin(t*2.21);
+    add('J_Bip_C_Spine',-.012,-.034,-.027,env);
+    add('J_Bip_C_Chest',-.012,-.034,-.035,env);
+    arm('R',[0,.04,-.07],[-.88,.08,-.571+.029*turn],
+        [-.473,1.686+.084*turn,.145],[.562,-.165+.27*swing*accent,.117+.035*turn]);
+    fingers('R',open,.58,.04);
+    add('J_Bip_L_UpperArm',.041,.058,-.024,env);
+    out.headYaw=.124*env;
+    out.headPitch=-.028*env;
+    out.headRoll=.121*env+.024*swing*trailing;
+    // Recognise the viewer, laugh, then re-establish eye contact.
+    const laugh=smooth((t-.57)/.24)*(1-smooth((t-1.432)/.29));
+    out.smileBoost=(.294+.585*laugh)*trailing+.032*env;
+    out.rootY=.0037*(1-Math.cos(t*4.24))*env;
+  } else if(action==='think') {
+    const pulse=Math.sin(t*2.2);
+    add('J_Bip_C_Spine',.013,.022,.017,env);
+    add('J_Bip_C_Chest',.014,.025,.017,env);
+    arm('R',[.02,-.15,-.05],[-.137,1.119,-.049],[-.676,2.066+.01*pulse,-.086],
+        [-.359,.476,.474]);
+    fingers('R',[open[0],soft[2],[.65,1.02,.45],[.83,1.09,.51]],.32,.55);
+    arm('L',[-.04,-.09,-.009],[.145,1.137,-.096],[1.837,1.758,-1.536],[-.86,-.41,.73]);
+    fingers('L',soft,.21,.12);
+    out.headYaw=-.156*trailing;
+    out.headPitch=(-.031+.028*pulse)*trailing;
+    out.headRoll=-.118*trailing;
+    out.smileBoost=.123*env;
+  } else if(action==='cheer') {
+    const bounce=Math.sin(t*8.2);
+    const lift=(bounce+1)/2;
+    add('J_Bip_C_Spine',-.014-.022*lift,0,.032*Math.sin(t*4.1),env);
+    add('J_Bip_C_Chest',-.024,0,-.015*Math.sin(t*4.1),env);
+    for(const side of ['R','L'] as const){
+      const pulse=Math.sin(t*8.2+(side==='R'?0:.44));
+      arm(side,[.06,.01,-.1-.042*pulse],
+          [-.496,.251,(side==='L'?-.175:-.294)-.087*pulse],
+          [-.118,1.862+.062*pulse,-.272],[-.205,.258,-.068]);
+      fingers(side,fist,.038,.96);
+    }
+    out.headPitch=(-.052-.024*lift)*env;
+    out.headRoll=.085*Math.sin(t*4.1)*env;
+    const joy=smooth((t-.66)/.21)*(1-smooth((t-1.309)/.26));
+    out.smileBoost=(.366+.634*joy)*env;
+    out.talkABoost=(.158+.224*lift)*trailing;
+    out.rootY=.016*lift*env;
+  } else if(action==='cast') {
+    const swell=Math.sin(t*3.1);
+    add('J_Bip_C_Spine',-.026,.116,-.027,env);
+    add('J_Bip_C_Chest',-.026,.115,-.019,env);
+    arm('R',[-.03,.112,-.064],[-.197,.553,-.789+.023*swell],
+        [.311,.678,-.619-.026*swell],[.232,-.147,-.544]);
+    fingers('R',[open[0],open[2],[.155,.193,.123],[.245,.31,.188]],.82,.24);
+    arm('L',[-.08,.24,-.04],[.359,.452,-.288],[-.082,2.007,-.355],[-.62,-.29,1.065]);
+    fingers('L',[open[0],open[2],[.153,.184,.09],[.287,.38,.203]],.32,.31);
+    const offer=smooth((t-1.58)/.48);
+    out.headYaw=(-.32+.177*offer)*env;
+    out.headPitch=(-.039+.07*Math.sin(offer*Math.PI))*trailing;
+    out.headRoll=(.054+.075*offer)*env;
+    out.sternBoost=.315*env*(1-offer);
+    out.smileBoost=.319*offer*env;
+    out.rootY=.005*swell*env;
+  } else if(action==='bow') {
+    const hold=envelope(t,dur,.82,.88);
+    add('J_Bip_C_Spine',.214,0,0,hold);
+    add('J_Bip_C_Chest',.189,0,0,hold);
+    add('J_Bip_C_Neck',.082,0,0,hold);
+    for(const side of ['L','R'] as const){
+      if(side==='R'){
+        arm(side,[.03,.09,.035],[-.475,.614,-.234],[.191,.57,.354],[.073,.535,.773]);
+      }else{
+        arm(side,[.03,.09,.035],[-.337,.729,-.301],[.326,.527,.343],[.115,.54,.52]);
+      }
+      fingers(side,[open[0],open[1],open[2],open[3]],.011,side==='R'?.493:.71);
+    }
+    out.headPitch=.149*hold;
+    out.blinkBoost=envelope(t-.28,dur-.94,.38,.48);
+    out.smileBoost=.396*hold;
+    out.rootY=-.013*hold;
+  }
   return out;
 }

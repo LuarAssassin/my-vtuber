@@ -3,7 +3,7 @@
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {VRMLoaderPlugin} from '@pixiv/three-vrm';
 import * as T from 'three';
-window.checkModel=async name=>{
+window.checkModel=async (name,angles=false)=>{
  const loader=new GLTFLoader();loader.register(parser=>new VRMLoaderPlugin(parser));
  const {userData:{vrm}}=await loader.loadAsync('/model/'+name+'.vrm');
  const controls=vrm.expressionManager;
@@ -19,7 +19,21 @@ window.checkModel=async name=>{
    controls.resetValues();controls.setValue(k,1);vrm.update(1/60);renderer.render(scene,camera);
    frames.push([k,renderer.domElement.toDataURL()]);
  }
+ const turns=[];
+ if(angles) {
+   camera.zoom=.87;
+   camera.updateProjectionMatrix();
+   for(const [expr,yaw] of [['neutral',0],['happy',.64],['aa',.54],['oh',-.59],['blinkLeft',-.39]]) {
+     controls.resetValues();controls.setValue(expr,1);
+     camera.position.set(2*Math.sin(yaw),1.43,2*Math.cos(yaw));
+     camera.lookAt(0,1.42,.015);
+     for(let i=0;i<12;i++)vrm.update(1/60);
+     renderer.render(scene,camera);
+     turns.push([expr,renderer.domElement.toDataURL()]);
+   }
+ }
  const stats={humanoid:Object.keys(vrm.humanoid.humanBones).length,expressions:Object.keys(controls.expressionMap).length,frames:frames.length,springs:vrm.springBoneManager.joints.size};
- renderer.dispose();return {stats,frames};
+ renderer.domElement.remove();
+ renderer.dispose();return {stats,frames,turns};
 };
 </script></body></html>
